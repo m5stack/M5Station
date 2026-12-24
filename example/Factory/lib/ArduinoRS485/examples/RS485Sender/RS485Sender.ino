@@ -22,16 +22,16 @@
 int counter = 0;
 
 void setup() {
-  RS485.begin(9600);
+    RS485.begin(9600);
 }
 
 void loop() {
-  RS485.beginTransmission();
-  RS485.print("hello ");
-  RS485.println(counter);
-  RS485.endTransmission();
+    RS485.beginTransmission();
+    RS485.print("hello ");
+    RS485.println(counter);
+    RS485.endTransmission();
 
-  counter++;
+    counter++;
 
-  delay(1000);
+    delay(1000);
 }

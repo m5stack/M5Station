@@ -16,17 +16,17 @@
 // ##################################################################################
 #include "ST7789_Defines.h"
 // Only define one driver, the other ones must be commented out
-//#define ILI9341_DRIVER
+// #define ILI9341_DRIVER
 // #define ST7735_DRIVER      // Define additional parameters below for this
 // display
-//#define ILI9163_DRIVER     // Define additional parameters below for this
+// #define ILI9163_DRIVER     // Define additional parameters below for this
 // display #define S6D02A1_DRIVER #define RPI_ILI9486_DRIVER // 20MHz maximum
 // SPI #define HX8357D_DRIVER #define ILI9481_DRIVER #define ILI9486_DRIVER
-//#define ILI9488_DRIVER     // WARNING: Do not connect ILI9488 display SDO to
+// #define ILI9488_DRIVER     // WARNING: Do not connect ILI9488 display SDO to
 // MISO if other devices share the SPI bus (TFT SDO does NOT tristate when CS is
 // high)
 #define ST7789_DRIVER  // Define additional parameters below for this display
-//#define R61581_DRIVER
+// #define R61581_DRIVER
 
 #define TFT_DRIVER 0x7789
 // Some displays support SPI reads via the MISO pin, other displays have a
@@ -70,13 +70,13 @@
 // #define ST7735_INITB
 // #define ST7735_GREENTAB
 // #define ST7735_GREENTAB2
-//#define ST7735_GREENTAB3
+// #define ST7735_GREENTAB3
 // #define ST7735_GREENTAB128    // For 128 x 128 display
-//#define ST7735_GREENTAB160x80 // For 160 x 80 display (BGR, inverted, 26
+// #define ST7735_GREENTAB160x80 // For 160 x 80 display (BGR, inverted, 26
 // offset)
 // #define ST7735_REDTAB
-//#define ST7735_BLACKTAB
-//#define ST7735_REDTAB160x80   // For 160 x 80 display with 24 pixel offset
+// #define ST7735_BLACKTAB
+// #define ST7735_REDTAB160x80   // For 160 x 80 display with 24 pixel offset
 
 // If colours are inverted (white shows as black) then uncomment one of the next
 // 2 lines try both options, one of the options should correct the inversion.
@@ -132,18 +132,18 @@
 
 // For NodeMCU - use pin numbers in the form PIN_Dx where Dx is the NodeMCU pin
 // designation
-//#define TFT_CS   PIN_D8  // Chip select control pin D8
-//#define TFT_DC   PIN_D3  // Data Command control pin
-//#define TFT_RST  PIN_D4  // Reset pin (could connect to NodeMCU RST, see next
+// #define TFT_CS   PIN_D8  // Chip select control pin D8
+// #define TFT_DC   PIN_D3  // Data Command control pin
+// #define TFT_RST  PIN_D4  // Reset pin (could connect to NodeMCU RST, see next
 // line) #define TFT_RST  -1    // Set TFT_RST to -1 if the display RESET is
 // connected to NodeMCU RST or 3.3V
 
-//#define TFT_BL PIN_D1  // LED back-light (only for ST7789 with backlight
-// control pin)
+// #define TFT_BL PIN_D1  // LED back-light (only for ST7789 with backlight
+//  control pin)
 
-//#define TOUCH_CS PIN_D2     // Chip select pin (T_CS) of touch screen
+// #define TOUCH_CS PIN_D2     // Chip select pin (T_CS) of touch screen
 
-//#define TFT_WR PIN_D2       // Write strobe for modified Raspberry Pi TFT only
+// #define TFT_WR PIN_D2       // Write strobe for modified Raspberry Pi TFT only
 
 // ######  FOR ESP8266 OVERLAP MODE EDIT THE PIN NUMBERS IN THE FOLLOWING LINES
 // ######
@@ -153,12 +153,12 @@
 // SD1=MOSI, CLK=SCLK to connect to TFT in overlap mode
 
 // In ESP8266 overlap mode the following must be defined
-//#define TFT_SPI_OVERLAP
+// #define TFT_SPI_OVERLAP
 
 // In ESP8266 overlap mode the TFT chip select MUST connect to pin D3
-//#define TFT_CS   PIN_D3
-//#define TFT_DC   PIN_D5  // Data Command control pin
-//#define TFT_RST  PIN_D4  // Reset pin (could connect to NodeMCU RST, see next
+// #define TFT_CS   PIN_D3
+// #define TFT_DC   PIN_D5  // Data Command control pin
+// #define TFT_RST  PIN_D4  // Reset pin (could connect to NodeMCU RST, see next
 // line) #define TFT_RST  -1  // Set TFT_RST to -1 if the display RESET is
 // connected to NodeMCU RST or 3.3V
 
@@ -168,30 +168,30 @@
 // For ESP32 Dev board (only tested with ILI9341 display)
 // The hardware SPI can be mapped to any pins
 
-//#define TFT_MISO 19
-//#define TFT_MOSI 23
-//#define TFT_SCLK 18
-//#define TFT_CS   15  // Chip select control pin
-//#define TFT_DC    2  // Data Command control pin
-//#define TFT_RST   4  // Reset pin (could connect to RST pin)
-//#define TFT_RST  -1  // Set TFT_RST to -1 if display RESET is connected to
-// ESP32 board RST
+// #define TFT_MISO 19
+// #define TFT_MOSI 23
+// #define TFT_SCLK 18
+// #define TFT_CS   15  // Chip select control pin
+// #define TFT_DC    2  // Data Command control pin
+// #define TFT_RST   4  // Reset pin (could connect to RST pin)
+// #define TFT_RST  -1  // Set TFT_RST to -1 if display RESET is connected to
+//  ESP32 board RST
 
-//#define TFT_BL   32  // LED back-light (only for ST7789 with backlight control
-// pin)
+// #define TFT_BL   32  // LED back-light (only for ST7789 with backlight control
+//  pin)
 
-//#define TOUCH_CS 21     // Chip select pin (T_CS) of touch screen
+// #define TOUCH_CS 21     // Chip select pin (T_CS) of touch screen
 
-//#define TFT_WR 22    // Write strobe for modified Raspberry Pi TFT only
+// #define TFT_WR 22    // Write strobe for modified Raspberry Pi TFT only
 
 // For the M5Stack module use these #define lines
-//#define TFT_MISO 19
-//#define TFT_MOSI 23
-//#define TFT_SCLK 18
-//#define TFT_CS   14  // Chip select control pin
-//#define TFT_DC   27  // Data Command control pin
-//#define TFT_RST  33  // Reset pin (could connect to Arduino RESET pin)
-//#define TFT_BL   32  // LED back-light (required for M5Stack)
+// #define TFT_MISO 19
+// #define TFT_MOSI 23
+// #define TFT_SCLK 18
+// #define TFT_CS   14  // Chip select control pin
+// #define TFT_DC   27  // Data Command control pin
+// #define TFT_RST  33  // Reset pin (could connect to Arduino RESET pin)
+// #define TFT_BL   32  // LED back-light (required for M5Stack)
 
 #define TFT_MOSI 23
 #define TFT_SCLK 18
@@ -209,24 +209,24 @@
 // Parallel bus is only supported on ESP32
 // Uncomment line below to use ESP32 Parallel interface instead of SPI
 
-//#define ESP32_PARALLEL
+// #define ESP32_PARALLEL
 
 // The ESP32 and TFT the pins used for testing are:
-//#define TFT_CS   33  // Chip select control pin (library pulls permanently low
-//#define TFT_DC   15  // Data Command control pin - must use a pin in the range
+// #define TFT_CS   33  // Chip select control pin (library pulls permanently low
+// #define TFT_DC   15  // Data Command control pin - must use a pin in the range
 // 0-31 #define TFT_RST  32  // Reset pin, toggles on startup
 
-//#define TFT_WR    4  // Write strobe control pin - must use a pin in the range
-// 0-31 #define TFT_RD    2  // Read strobe control pin
+// #define TFT_WR    4  // Write strobe control pin - must use a pin in the range
+//  0-31 #define TFT_RD    2  // Read strobe control pin
 
-//#define TFT_D0   12  // Must use pins in the range 0-31 for the data bus
-//#define TFT_D1   13  // so a single register write sets/clears all bits.
-//#define TFT_D2   26  // Pins can be randomly assigned, this does not affect
-//#define TFT_D3   25  // TFT screen update performance.
-//#define TFT_D4   17
-//#define TFT_D5   16
-//#define TFT_D6   27
-//#define TFT_D7   14
+// #define TFT_D0   12  // Must use pins in the range 0-31 for the data bus
+// #define TFT_D1   13  // so a single register write sets/clears all bits.
+// #define TFT_D2   26  // Pins can be randomly assigned, this does not affect
+// #define TFT_D3   25  // TFT screen update performance.
+// #define TFT_D4   17
+// #define TFT_D5   16
+// #define TFT_D6   27
+// #define TFT_D7   14
 
 // ##################################################################################
 //
@@ -251,14 +251,14 @@
                     // FLASH, only characters 1234567890:-.
 #define LOAD_FONT8  // Font 8. Large 75 pixel font needs ~3256 bytes in FLASH,
                     // only characters 1234567890:-.
-//#define LOAD_FONT8N // Font 8. Alternative to Font 8 above, slightly narrower,
-// so 3 digits fit a 160 pixel TFT
+// #define LOAD_FONT8N // Font 8. Alternative to Font 8 above, slightly narrower,
+//  so 3 digits fit a 160 pixel TFT
 #define LOAD_GFXFF  // FreeFonts. Include access to the 48 Adafruit_GFX free
                     // fonts FF1 to FF48 and custom fonts
 
 // Comment out the #define below to stop the SPIFFS filing system and smooth
 // font code being loaded this will save ~20kbytes of FLASH
-//#define SMOOTH_FONT
+// #define SMOOTH_FONT
 
 // ##################################################################################
 //
@@ -290,7 +290,7 @@
 // The ESP32 has 2 free SPI ports i.e. VSPI and HSPI, the VSPI is the default.
 // If the VSPI port is in use and pins are not accessible (e.g. TTGO T-Beam)
 // then uncomment the following line:
-//#define USE_HSPI_PORT
+// #define USE_HSPI_PORT
 
 // Comment out the following #define if "SPI Transactions" do not need to be
 // supported. When commented out the code size will be smaller and sketches will

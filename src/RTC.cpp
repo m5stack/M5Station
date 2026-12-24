@@ -1,23 +1,27 @@
 #include "RTC.h"
 
-RTC::RTC() {
+RTC::RTC()
+{
 }
 
-void RTC::begin(void) {
+void RTC::begin(void)
+{
     Wire1.begin(21, 22);
     WriteReg(0x00, 0x00);
     WriteReg(0x01, 0x00);
     WriteReg(0x0D, 0x00);
 }
 
-void RTC::WriteReg(uint8_t reg, uint8_t data) {
+void RTC::WriteReg(uint8_t reg, uint8_t data)
+{
     Wire1.beginTransmission(0x51);
     Wire1.write(reg);
     Wire1.write(data);
     Wire1.endTransmission();
 }
 
-uint8_t RTC::ReadReg(uint8_t reg) {
+uint8_t RTC::ReadReg(uint8_t reg)
+{
     Wire1.beginTransmission(0x51);
     Wire1.write(reg);
     Wire1.endTransmission(false);
@@ -25,7 +29,8 @@ uint8_t RTC::ReadReg(uint8_t reg) {
     return Wire1.read();
 }
 
-void RTC::GetBm8563Time(void) {
+void RTC::GetBm8563Time(void)
+{
     Wire1.beginTransmission(0x51);
     Wire1.write(0x02);
     Wire1.endTransmission(false);
@@ -45,7 +50,8 @@ void RTC::GetBm8563Time(void) {
     Str2Time();
 }
 
-void RTC::Str2Time(void) {
+void RTC::Str2Time(void)
+{
     Second = (asc[0] - 0x30) * 10 + asc[1] - 0x30;
     Minute = (asc[2] - 0x30) * 10 + asc[3] - 0x30;
     Hour   = (asc[4] - 0x30) * 10 + asc[5] - 0x30;
@@ -58,16 +64,17 @@ void RTC::Str2Time(void) {
     */
 }
 
-void RTC::DataMask() {
-    trdata[0] = trdata[0] & 0x7f;  //秒
-    trdata[1] = trdata[1] & 0x7f;  //分
-    trdata[2] = trdata[2] & 0x3f;  //时
+void RTC::DataMask()
+{
+    trdata[0] = trdata[0] & 0x7f;  // 秒
+    trdata[1] = trdata[1] & 0x7f;  // 分
+    trdata[2] = trdata[2] & 0x3f;  // 时
 
-    trdata[3] = trdata[3] & 0x3f;  //日
-    trdata[4] = trdata[4] & 0x07;  //星期
-    trdata[5] = trdata[5] & 0x1f;  //月
+    trdata[3] = trdata[3] & 0x3f;  // 日
+    trdata[4] = trdata[4] & 0x07;  // 星期
+    trdata[5] = trdata[5] & 0x1f;  // 月
 
-    trdata[6] = trdata[6] & 0xff;  //年
+    trdata[6] = trdata[6] & 0xff;  // 年
 }
 /********************************************************************
 函 数 名： void Bcd2asc(void)
@@ -77,22 +84,24 @@ void RTC::DataMask() {
 入口参数：
 返 回 值：无
 ***********************************************************************/
-void RTC::Bcd2asc(void) {
+void RTC::Bcd2asc(void)
+{
     uint8_t i, j;
     for (j = 0, i = 0; i < 7; i++) {
-        asc[j++] =
-            (trdata[i] & 0xf0) >> 4 | 0x30; /*格式为: 秒 分 时 日 月 星期 年 */
+        asc[j++] = (trdata[i] & 0xf0) >> 4 | 0x30; /*格式为: 秒 分 时 日 月 星期 年 */
         asc[j++] = (trdata[i] & 0x0f) | 0x30;
     }
 }
 
-uint8_t RTC::Bcd2ToByte(uint8_t Value) {
+uint8_t RTC::Bcd2ToByte(uint8_t Value)
+{
     uint8_t tmp = 0;
     tmp         = ((uint8_t)(Value & (uint8_t)0xF0) >> (uint8_t)0x4) * 10;
     return (tmp + (Value & (uint8_t)0x0F));
 }
 
-uint8_t RTC::ByteToBcd2(uint8_t Value) {
+uint8_t RTC::ByteToBcd2(uint8_t Value)
+{
     uint8_t bcdhigh = 0;
 
     while (Value >= 10) {
@@ -103,7 +112,8 @@ uint8_t RTC::ByteToBcd2(uint8_t Value) {
     return ((uint8_t)(bcdhigh << 4) | Value);
 }
 
-void RTC::GetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
+void RTC::GetTime(RTC_TimeTypeDef *RTC_TimeStruct)
+{
     // if()
     uint8_t buf[3] = {0};
 
@@ -118,14 +128,15 @@ void RTC::GetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
         buf[2] = Wire1.read();
     }
 
-    RTC_TimeStruct->Seconds = Bcd2ToByte(buf[0] & 0x7f);  //秒
-    RTC_TimeStruct->Minutes = Bcd2ToByte(buf[1] & 0x7f);  //分
-    RTC_TimeStruct->Hours   = Bcd2ToByte(buf[2] & 0x3f);  //时
+    RTC_TimeStruct->Seconds = Bcd2ToByte(buf[0] & 0x7f);  // 秒
+    RTC_TimeStruct->Minutes = Bcd2ToByte(buf[1] & 0x7f);  // 分
+    RTC_TimeStruct->Hours   = Bcd2ToByte(buf[2] & 0x3f);  // 时
 }
 
-int RTC::SetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
-    if (RTC_TimeStruct == NULL || RTC_TimeStruct->Hours > 24 ||
-        RTC_TimeStruct->Minutes > 60 || RTC_TimeStruct->Seconds > 60)
+int RTC::SetTime(RTC_TimeTypeDef *RTC_TimeStruct)
+{
+    if (RTC_TimeStruct == NULL || RTC_TimeStruct->Hours > 24 || RTC_TimeStruct->Minutes > 60 ||
+        RTC_TimeStruct->Seconds > 60)
         return 0;
     Wire1.beginTransmission(0x51);
     Wire1.write(0x02);
@@ -136,7 +147,8 @@ int RTC::SetTime(RTC_TimeTypeDef *RTC_TimeStruct) {
     return 1;
 }
 
-void RTC::GetDate(RTC_DateTypeDef *RTC_DateStruct) {
+void RTC::GetDate(RTC_DateTypeDef *RTC_DateStruct)
+{
     uint8_t buf[4] = {0};
 
     Wire1.beginTransmission(0x51);
@@ -162,9 +174,10 @@ void RTC::GetDate(RTC_DateTypeDef *RTC_DateStruct) {
     }
 }
 
-int RTC::SetDate(RTC_DateTypeDef *RTC_DateStruct) {
-    if (RTC_DateStruct == NULL || RTC_DateStruct->WeekDay > 7 ||
-        RTC_DateStruct->Date > 31 || RTC_DateStruct->Month > 12)
+int RTC::SetDate(RTC_DateTypeDef *RTC_DateStruct)
+{
+    if (RTC_DateStruct == NULL || RTC_DateStruct->WeekDay > 7 || RTC_DateStruct->Date > 31 ||
+        RTC_DateStruct->Month > 12)
         return 0;
     Wire1.beginTransmission(0x51);
     Wire1.write(0x05);
@@ -184,7 +197,8 @@ int RTC::SetDate(RTC_DateTypeDef *RTC_DateStruct) {
     return 1;
 }
 
-int RTC::SetAlarmIRQ(int afterSeconds) {
+int RTC::SetAlarmIRQ(int afterSeconds)
+{
     uint8_t reg_value = 0;
     reg_value         = ReadReg(0x01);
 
@@ -215,7 +229,8 @@ int RTC::SetAlarmIRQ(int afterSeconds) {
     return afterSeconds * div;
 }
 
-int RTC::SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct) {
+int RTC::SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     uint8_t irq_enable = false;
     uint8_t out_buf[4] = {0x80, 0x80, 0x80, 0x80};
 
@@ -248,8 +263,8 @@ int RTC::SetAlarmIRQ(const RTC_TimeTypeDef &RTC_TimeStruct) {
     return irq_enable ? 1 : 0;
 }
 
-int RTC::SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct,
-                     const RTC_TimeTypeDef &RTC_TimeStruct) {
+int RTC::SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct, const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     uint8_t irq_enable = false;
     uint8_t out_buf[4] = {0x80, 0x80, 0x80, 0x80};
 
@@ -289,11 +304,13 @@ int RTC::SetAlarmIRQ(const RTC_DateTypeDef &RTC_DateStruct,
     return irq_enable ? 1 : 0;
 }
 
-void RTC::clearIRQ() {
+void RTC::clearIRQ()
+{
     uint8_t data = ReadReg(0x01);
     WriteReg(0x01, data & 0xf3);
 }
-void RTC::disableIRQ() {
+void RTC::disableIRQ()
+{
     clearIRQ();
     uint8_t data = ReadReg(0x01);
     WriteReg(0x01, data & 0xfC);

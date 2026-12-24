@@ -1,51 +1,50 @@
 #include "M5Display.h"
 
-M5Display::M5Display() : TFT_eSPI() {
+M5Display::M5Display() : TFT_eSPI()
+{
     hzk16Used = false;
     hzk16Type = DontUsedHzk16;
 }
 
-void M5Display::begin() {
+void M5Display::begin()
+{
     TFT_eSPI::begin();
     fillScreen(0);
     setRotation(1);
 }
 
-void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h,
-                           const uint16_t *data) {
+void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h, const uint16_t *data)
+{
     setSwapBytes(true);
     pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h, data);
     setSwapBytes(false);
 }
 
-void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h,
-                           uint16_t *data) {
+void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h, uint16_t *data)
+{
     setSwapBytes(true);
     pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h, data);
     setSwapBytes(false);
 }
 
-void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h,
-                           const uint16_t *data, uint16_t transparent) {
+void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h, const uint16_t *data, uint16_t transparent)
+{
     setSwapBytes(true);
-    pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h, data,
-              transparent);
+    pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h, data, transparent);
     setSwapBytes(false);
 }
 
-void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h,
-                           const uint8_t *data) {
+void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h, const uint8_t *data)
+{
     setSwapBytes(true);
-    pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h,
-              (const uint16_t *)data);
+    pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h, (const uint16_t *)data);
     setSwapBytes(false);
 }
 
-void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h,
-                           uint8_t *data) {
+void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h, uint8_t *data)
+{
     setSwapBytes(true);
-    pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h,
-              (uint16_t *)data);
+    pushImage((int32_t)x0, (int32_t)y0, (uint32_t)w, (uint32_t)h, (uint16_t *)data);
     setSwapBytes(false);
 }
 
@@ -63,13 +62,13 @@ void M5Display::drawBitmap(int16_t x0, int16_t y0, int16_t w, int16_t h,
 
 ***************************************************************************************/
 
-void M5Display::loadHzk16(Hzk16Types hzkTypes, const char *HZK16Path,
-                          const char *ASC16Path) {
+void M5Display::loadHzk16(Hzk16Types hzkTypes, const char *HZK16Path, const char *ASC16Path)
+{
     if (hzk16Used) return;
 
     // Hzk16Types hzkTypes = InternalHzk16
     if (hzkTypes == InternalHzk16) {
-        //#if defined(_ASC16_) && defined(_HZK16_)
+        // #if defined(_ASC16_) && defined(_HZK16_)
 
         pAscCharMatrix = (uint8_t *)&ASC16[0];
 
@@ -87,8 +86,8 @@ void M5Display::loadHzk16(Hzk16Types hzkTypes, const char *HZK16Path,
     Serial.println(isHzk16Used());
 }
 
-bool M5Display::initHzk16(boolean use, const char *HZK16Path,
-                          const char *ASC16Path) {
+bool M5Display::initHzk16(boolean use, const char *HZK16Path, const char *ASC16Path)
+{
     if (use == false) {  // Do not use HZK16 and ASC16 fonts
 
         hzk16Type = DontUsedHzk16;
@@ -103,8 +102,7 @@ bool M5Display::initHzk16(boolean use, const char *HZK16Path,
 
         hzk16Type = DontUsedHzk16;
 
-        Serial.println(
-            "External font file HZK16/ASC16 lost, use default font.");
+        Serial.println("External font file HZK16/ASC16 lost, use default font.");
 
     } else {  // Use internal HZK16 and ASC16 fonts
 
@@ -160,7 +158,8 @@ bool M5Display::initHzk16(boolean use, const char *HZK16Path,
     return hzk16Type != DontUsedHzk16;
 }
 
-void M5Display::writeHzk(char *c) {
+void M5Display::writeHzk(char *c)
+{
     char *ret = c;
 
     ascCharWidth = 8 * textsize;
@@ -183,7 +182,8 @@ void M5Display::writeHzk(char *c) {
     }
 }
 
-void M5Display::writeHzkAsc(const char c) {
+void M5Display::writeHzkAsc(const char c)
+{
     if (c == '\n') {
         cursor_x = 0;
 
@@ -220,12 +220,10 @@ void M5Display::writeHzkAsc(const char c) {
         // startWrite();
 
         if (highlighted) {
-            fillRect(cursor_x, cursor_y, ascCharWidth, ascCharHeigth,
-                     highlightcolor);
+            fillRect(cursor_x, cursor_y, ascCharWidth, ascCharHeigth, highlightcolor);
 
         } else if (istransparent == false) {
-            fillRect(cursor_x, cursor_y, ascCharWidth, ascCharHeigth,
-                     textbgcolor);
+            fillRect(cursor_x, cursor_y, ascCharWidth, ascCharHeigth, textbgcolor);
         }
 
         for (uint8_t row = 0; row < 16; row++) {
@@ -265,7 +263,8 @@ void M5Display::writeHzkAsc(const char c) {
     }
 }
 
-void M5Display::writeHzkGbk(const char *c) {
+void M5Display::writeHzkGbk(const char *c)
+{
     uint32_t offset;
 
     uint8_t mask;
@@ -277,8 +276,7 @@ void M5Display::writeHzkGbk(const char *c) {
 
     uint8_t *pCharMatrix;
 
-    offset =
-        (uint32_t)(94 * (uint32_t)(c[0] - 0xA1) + (uint32_t)(c[1] - 0xA1)) * 32;
+    offset = (uint32_t)(94 * (uint32_t)(c[0] - 0xA1) + (uint32_t)(c[1] - 0xA1)) * 32;
 
     if (hzk16Type == ExternalHzk16) {
         pHzk16File->seek(offset, SeekSet);
@@ -298,8 +296,7 @@ void M5Display::writeHzkGbk(const char *c) {
     // startWrite();
 
     if (highlighted) {
-        fillRect(cursor_x, cursor_y, gbkCharWidth, gbkCharHeight,
-                 highlightcolor);
+        fillRect(cursor_x, cursor_y, gbkCharWidth, gbkCharHeight, highlightcolor);
 
     } else if (istransparent == false) {
         fillRect(cursor_x, cursor_y, gbkCharWidth, gbkCharHeight, textbgcolor);
@@ -325,8 +322,7 @@ void M5Display::writeHzkGbk(const char *c) {
                     drawPixel(posX + ascCharWidth, posY, textcolor);
 
                 } else {
-                    fillRect(posX + ascCharWidth, posY, textsize, textsize,
-                             textcolor);
+                    fillRect(posX + ascCharWidth, posY, textsize, textsize, textcolor);
                 }
             }
 
@@ -351,13 +347,14 @@ void M5Display::writeHzkGbk(const char *c) {
     }
 }
 
-void M5Display::setTextWrap(boolean w) {
+void M5Display::setTextWrap(boolean w)
+{
     textwrap = w;
 }
 
 #include "utility/qrcode.h"
-void M5Display::qrcode(const char *string, uint16_t x, uint16_t y,
-                       uint8_t width, uint8_t version) {
+void M5Display::qrcode(const char *string, uint16_t x, uint16_t y, uint8_t width, uint8_t version)
+{
     // Create the QR code
     QRCode qrcode;
     uint8_t qrcodeData[qrcode_getBufferSize(version)];
@@ -373,15 +370,13 @@ void M5Display::qrcode(const char *string, uint16_t x, uint16_t y,
     for (uint8_t y = 0; y < qrcode.size; y++) {
         for (uint8_t x = 0; x < qrcode.size; x++) {
             uint8_t q = qrcode_getModule(&qrcode, x, y);
-            if (q)
-                fillRect(x * thickness + xOffset, y * thickness + yOffset,
-                         thickness, thickness, TFT_BLACK);
+            if (q) fillRect(x * thickness + xOffset, y * thickness + yOffset, thickness, thickness, TFT_BLACK);
         }
     }
 }
 
-void M5Display::qrcode(const String &string, uint16_t x, uint16_t y,
-                       uint8_t width, uint8_t version) {
+void M5Display::qrcode(const String &string, uint16_t x, uint16_t y, uint8_t width, uint8_t version)
+{
     int16_t len = string.length() + 1;
     char buffer[len];
     string.toCharArray(buffer, len);
@@ -561,9 +556,8 @@ void M5Display::drawBmpFile(fs::FS &fs, const char *path, uint16_t x, uint16_t y
 
 #include "rom/tjpgd.h"
 
-#define jpgColor(c)                                  \
-    (((uint16_t)(((uint8_t *)(c))[0] & 0xF8) << 8) | \
-     ((uint16_t)(((uint8_t *)(c))[1] & 0xFC) << 3) | \
+#define jpgColor(c)                                                                                  \
+    (((uint16_t)(((uint8_t *)(c))[0] & 0xF8) << 8) | ((uint16_t)(((uint8_t *)(c))[1] & 0xFC) << 3) | \
      ((((uint8_t *)(c))[2] & 0xF8) >> 3))
 
 #if ARDUHAL_LOG_LEVEL >= ARDUHAL_LOG_LEVEL_ERROR

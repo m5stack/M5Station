@@ -208,7 +208,7 @@ void gpio_test() {
             canvas.setTextColor(TFT_RED);
             canvas.printf("  Not Found :( ");
             canvas.setTextColor(TFT_WHITE);
-        } else if (wifi_scan_flag == 3){
+        } else if (wifi_scan_flag == 3) {
             canvas.setTextColor(TFT_WHITE);
             canvas.printf("  %s:%02d", ssid, rssi);
         } else {

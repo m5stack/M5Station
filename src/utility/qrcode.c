@@ -34,7 +34,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-//#pragma mark - Error Correction Lookup tables
+// #pragma mark - Error Correction Lookup tables
 
 #if LOCK_VERSION == 0
 
@@ -43,22 +43,16 @@ static const uint16_t NUM_ERROR_CORRECTION_CODEWORDS[4][40] = {
     // 17,  18,  19,  20,  21,  22,  23,  24,   25,   26,   27,   28,   29, 30,
     // 31,   32,   33,   34,   35,   36,   37,   38,   39,   40    Error
     // correction level
-    {
-        10,  16,  26,  36,   48,   64,   72,   88,   110,  130,
-        150, 176, 198, 216,  240,  280,  308,  338,  364,  416,
-        442, 476, 504, 560,  588,  644,  700,  728,  784,  812,
-        868, 924, 980, 1036, 1064, 1120, 1204, 1260, 1316, 1372},  // Medium
-    {7,   10,  15,  20,  26,  36,  40,  48,  60,  72,  80,  96,  104, 120,
-     132, 144, 168, 180, 196, 224, 224, 252, 270, 300, 312, 336, 360, 390,
-     420, 450, 480, 510, 540, 570, 570, 600, 630, 660, 720, 750},  // Low
-    {17,   28,   44,   64,   88,   112,  130,  156,  192,  224,
-     264,  308,  352,  384,  432,  480,  532,  588,  650,  700,
-     750,  816,  900,  960,  1050, 1110, 1200, 1260, 1350, 1440,
-     1530, 1620, 1710, 1800, 1890, 1980, 2100, 2220, 2310, 2430},  // High
-    {13,   22,   36,   52,   72,   96,   108,  132,  160,  192,
-     224,  260,  288,  320,  360,  408,  448,  504,  546,  600,
-     644,  690,  750,  810,  870,  952,  1020, 1050, 1140, 1200,
-     1290, 1350, 1440, 1530, 1590, 1680, 1770, 1860, 1950, 2040},  // Quartile
+    {10,  16,  26,  36,  48,  64,  72,  88,  110, 130, 150, 176, 198,  216,  240,  280,  308,  338,  364, 416, 442,
+     476, 504, 560, 588, 644, 700, 728, 784, 812, 868, 924, 980, 1036, 1064, 1120, 1204, 1260, 1316, 1372},  // Medium
+    {7,   10,  15,  20,  26,  36,  40,  48,  60,  72,  80,  96,  104, 120, 132, 144, 168, 180, 196, 224,
+     224, 252, 270, 300, 312, 336, 360, 390, 420, 450, 480, 510, 540, 570, 570, 600, 630, 660, 720, 750},  // Low
+    {17,   28,   44,   64,   88,   112,  130,  156,  192,  224,  264,  308,  352,  384,
+     432,  480,  532,  588,  650,  700,  750,  816,  900,  960,  1050, 1110, 1200, 1260,
+     1350, 1440, 1530, 1620, 1710, 1800, 1890, 1980, 2100, 2220, 2310, 2430},  // High
+    {13,   22,   36,   52,   72,   96,   108,  132,  160,  192,  224,  260, 288,  320,
+     360,  408,  448,  504,  546,  600,  644,  690,  750,  810,  870,  952, 1020, 1050,
+     1140, 1200, 1290, 1350, 1440, 1530, 1590, 1680, 1770, 1860, 1950, 2040},  // Quartile
 };
 
 static const uint8_t NUM_ERROR_CORRECTION_BLOCKS[4][40] = {
@@ -67,29 +61,23 @@ static const uint8_t NUM_ERROR_CORRECTION_BLOCKS[4][40] = {
     // 1, 2, 3, 4, 5, 6, 7, 8, 9,10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
     // 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
     // 40    Error correction level
-    {1,  1,  1,  2,  2,  4,  4,  4,  5,  5,  5,  8,  9,  9,
-     10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26,
-     28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49},  // Medium
-    {1,  1,  1,  1,  1,  2,  2,  2,  2,  4,  4,  4,  4,  4,
-     6,  6,  6,  6,  7,  8,  8,  9,  9,  10, 12, 12, 12, 13,
-     14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25},  // Low
-    {1,  1,  2,  4,  4,  4,  5,  6,  8,  8,  11, 11, 16, 16,
-     18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42,
-     45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81},  // High
-    {1,  1,  2,  2,  4,  4,  6,  6,  8,  8,  8,  10, 12, 16,
-     12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35,
-     38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68},  // Quartile
+    {1,  1,  1,  2,  2,  4,  4,  4,  5,  5,  5,  8,  9,  9,  10, 10, 11, 13, 14, 16,
+     17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49},  // Medium
+    {1, 1, 1, 1,  1,  2,  2,  2,  2,  4,  4,  4,  4,  4,  6,  6,  6,  6,  7,  8,
+     8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25},  // Low
+    {1,  1,  2,  4,  4,  4,  5,  6,  8,  8,  11, 11, 16, 16, 18, 16, 19, 21, 25, 25,
+     25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81},  // High
+    {1,  1,  2,  2,  4,  4,  6,  6,  8,  8,  8,  10, 12, 16, 12, 17, 16, 18, 21, 20,
+     23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68},  // Quartile
 };
 
 static const uint16_t NUM_RAW_DATA_MODULES[40] = {
     //  1,   2,   3,   4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
     //  14,   15,   16,   17,
-    208, 359, 567, 807, 1079, 1383, 1568, 1936, 2336, 2768, 3232, 3728, 4256,
-    4651, 5243, 5867, 6523,
+    208, 359, 567, 807, 1079, 1383, 1568, 1936, 2336, 2768, 3232, 3728, 4256, 4651, 5243, 5867, 6523,
     //   18,   19,   20,   21,    22,    23,    24,    25,   26,    27,     28,
     //   29,    30,    31,
-    7211, 7931, 8683, 9252, 10068, 10916, 11796, 12708, 13652, 14628, 15371,
-    16411, 17483, 18587,
+    7211, 7931, 8683, 9252, 10068, 10916, 11796, 12708, 13652, 14628, 15371, 16411, 17483, 18587,
     //    32,    33,    34,    35,    36,    37,    38,    39,    40
     19723, 20891, 22091, 23008, 24272, 25568, 26896, 28256, 29648};
 
@@ -108,7 +96,8 @@ static const uint16_t NUM_RAW_DATA_MODULES = 567;
 
 #endif
 
-static int max(int a, int b) {
+static int max(int a, int b)
+{
     if (a > b) {
         return a;
     }
@@ -122,9 +111,10 @@ static int abs(int value) {
 }
 */
 
-//#pragma mark - Mode testing and conversion
+// #pragma mark - Mode testing and conversion
 
-static int8_t getAlphanumeric(char c) {
+static int8_t getAlphanumeric(char c)
+{
     if (c >= '0' && c <= '9') {
         return (c - '0');
     }
@@ -156,7 +146,8 @@ static int8_t getAlphanumeric(char c) {
     return -1;
 }
 
-static bool isAlphanumeric(const char *text, uint16_t length) {
+static bool isAlphanumeric(const char *text, uint16_t length)
+{
     while (length != 0) {
         if (getAlphanumeric(text[--length]) == -1) {
             return false;
@@ -165,7 +156,8 @@ static bool isAlphanumeric(const char *text, uint16_t length) {
     return true;
 }
 
-static bool isNumeric(const char *text, uint16_t length) {
+static bool isNumeric(const char *text, uint16_t length)
+{
     while (length != 0) {
         char c = text[--length];
         if (c < '0' || c > '9') {
@@ -175,14 +167,15 @@ static bool isNumeric(const char *text, uint16_t length) {
     return true;
 }
 
-//#pragma mark - Counting
+// #pragma mark - Counting
 
 // We store the following tightly packed (less 8) in modeInfo
 //               <=9  <=26  <= 40
 // NUMERIC      ( 10,   12,    14);
 // ALPHANUMERIC (  9,   11,    13);
 // BYTE         (  8,   16,    16);
-static char getModeBits(uint8_t version, uint8_t mode) {
+static char getModeBits(uint8_t version, uint8_t mode)
+{
     // Note: We use 15 instead of 16; since 15 doesn't exist and we cannot store
     // 16 (8 + 8) in 3 bits hex(int("".join(reversed([('00' + bin(x -
     // 8)[2:])[-3:] for x in [10, 9, 8, 12, 11, 15, 14, 13, 15]])), 2))
@@ -208,7 +201,7 @@ static char getModeBits(uint8_t version, uint8_t mode) {
     return result;
 }
 
-//#pragma mark - BitBucket
+// #pragma mark - BitBucket
 
 typedef struct BitBucket {
     uint32_t bitOffsetOrWidth;
@@ -227,16 +220,18 @@ void bb_dump(BitBucket *bitBuffer) {
 }
 */
 
-static uint16_t bb_getGridSizeBytes(uint8_t size) {
+static uint16_t bb_getGridSizeBytes(uint8_t size)
+{
     return (((size * size) + 7) / 8);
 }
 
-static uint16_t bb_getBufferSizeBytes(uint32_t bits) {
+static uint16_t bb_getBufferSizeBytes(uint32_t bits)
+{
     return ((bits + 7) / 8);
 }
 
-static void bb_initBuffer(BitBucket *bitBuffer, uint8_t *data,
-                          int32_t capacityBytes) {
+static void bb_initBuffer(BitBucket *bitBuffer, uint8_t *data, int32_t capacityBytes)
+{
     bitBuffer->bitOffsetOrWidth = 0;
     bitBuffer->capacityBytes    = capacityBytes;
     bitBuffer->data             = data;
@@ -244,7 +239,8 @@ static void bb_initBuffer(BitBucket *bitBuffer, uint8_t *data,
     memset(data, 0, bitBuffer->capacityBytes);
 }
 
-static void bb_initGrid(BitBucket *bitGrid, uint8_t *data, uint8_t size) {
+static void bb_initGrid(BitBucket *bitGrid, uint8_t *data, uint8_t size)
+{
     bitGrid->bitOffsetOrWidth = size;
     bitGrid->capacityBytes    = bb_getGridSizeBytes(size);
     bitGrid->data             = data;
@@ -252,7 +248,8 @@ static void bb_initGrid(BitBucket *bitGrid, uint8_t *data, uint8_t size) {
     memset(data, 0, bitGrid->capacityBytes);
 }
 
-static void bb_appendBits(BitBucket *bitBuffer, uint32_t val, uint8_t length) {
+static void bb_appendBits(BitBucket *bitBuffer, uint32_t val, uint8_t length)
+{
     uint32_t offset = bitBuffer->bitOffsetOrWidth;
     for (int8_t i = length - 1; i >= 0; i--, offset++) {
         bitBuffer->data[offset >> 3] |= ((val >> i) & 1) << (7 - (offset & 7));
@@ -266,7 +263,8 @@ void bb_setBits(BitBucket *bitBuffer, uint32_t val, int offset, uint8_t length)
     }
 }
 */
-static void bb_setBit(BitBucket *bitGrid, uint8_t x, uint8_t y, bool on) {
+static void bb_setBit(BitBucket *bitGrid, uint8_t x, uint8_t y, bool on)
+{
     uint32_t offset = y * bitGrid->bitOffsetOrWidth + x;
     uint8_t mask    = 1 << (7 - (offset & 0x07));
     if (on) {
@@ -276,12 +274,11 @@ static void bb_setBit(BitBucket *bitGrid, uint8_t x, uint8_t y, bool on) {
     }
 }
 
-static void bb_invertBit(BitBucket *bitGrid, uint8_t x, uint8_t y,
-                         bool invert) {
+static void bb_invertBit(BitBucket *bitGrid, uint8_t x, uint8_t y, bool invert)
+{
     uint32_t offset = y * bitGrid->bitOffsetOrWidth + x;
     uint8_t mask    = 1 << (7 - (offset & 0x07));
-    bool on =
-        ((bitGrid->data[offset >> 3] & (1 << (7 - (offset & 0x07)))) != 0);
+    bool on         = ((bitGrid->data[offset >> 3] & (1 << (7 - (offset & 0x07)))) != 0);
     if (on ^ invert) {
         bitGrid->data[offset >> 3] |= mask;
     } else {
@@ -289,19 +286,21 @@ static void bb_invertBit(BitBucket *bitGrid, uint8_t x, uint8_t y,
     }
 }
 
-static bool bb_getBit(BitBucket *bitGrid, uint8_t x, uint8_t y) {
+static bool bb_getBit(BitBucket *bitGrid, uint8_t x, uint8_t y)
+{
     uint32_t offset = y * bitGrid->bitOffsetOrWidth + x;
     return (bitGrid->data[offset >> 3] & (1 << (7 - (offset & 0x07)))) != 0;
 }
 
-//#pragma mark - Drawing Patterns
+// #pragma mark - Drawing Patterns
 
 // XORs the data modules in this QR Code with the given mask pattern. Due to
 // XOR's mathematical properties, calling applyMask(m) twice with the same value
 // is equivalent to no change at all. This means it is possible to apply a mask,
 // undo it, and try another mask. Note that a final well-formed QR Code symbol
 // needs exactly one mask applied (not zero, not two, etc.).
-static void applyMask(BitBucket *modules, BitBucket *isFunction, uint8_t mask) {
+static void applyMask(BitBucket *modules, BitBucket *isFunction, uint8_t mask)
+{
     uint8_t size = modules->bitOffsetOrWidth;
 
     for (uint8_t y = 0; y < size; y++) {
@@ -342,16 +341,16 @@ static void applyMask(BitBucket *modules, BitBucket *isFunction, uint8_t mask) {
     }
 }
 
-static void setFunctionModule(BitBucket *modules, BitBucket *isFunction,
-                              uint8_t x, uint8_t y, bool on) {
+static void setFunctionModule(BitBucket *modules, BitBucket *isFunction, uint8_t x, uint8_t y, bool on)
+{
     bb_setBit(modules, x, y, on);
     bb_setBit(isFunction, x, y, true);
 }
 
 // Draws a 9*9 finder pattern including the border separator, with the center
 // module at (x, y).
-static void drawFinderPattern(BitBucket *modules, BitBucket *isFunction,
-                              uint8_t x, uint8_t y) {
+static void drawFinderPattern(BitBucket *modules, BitBucket *isFunction, uint8_t x, uint8_t y)
+{
     uint8_t size = modules->bitOffsetOrWidth;
 
     for (int8_t i = -4; i <= 4; i++) {
@@ -359,28 +358,26 @@ static void drawFinderPattern(BitBucket *modules, BitBucket *isFunction,
             uint8_t dist = max(abs(i), abs(j));  // Chebyshev/infinity norm
             int16_t xx = x + j, yy = y + i;
             if (0 <= xx && xx < size && 0 <= yy && yy < size) {
-                setFunctionModule(modules, isFunction, xx, yy,
-                                  dist != 2 && dist != 4);
+                setFunctionModule(modules, isFunction, xx, yy, dist != 2 && dist != 4);
             }
         }
     }
 }
 
 // Draws a 5*5 alignment pattern, with the center module at (x, y).
-static void drawAlignmentPattern(BitBucket *modules, BitBucket *isFunction,
-                                 uint8_t x, uint8_t y) {
+static void drawAlignmentPattern(BitBucket *modules, BitBucket *isFunction, uint8_t x, uint8_t y)
+{
     for (int8_t i = -2; i <= 2; i++) {
         for (int8_t j = -2; j <= 2; j++) {
-            setFunctionModule(modules, isFunction, x + j, y + i,
-                              max(abs(i), abs(j)) != 1);
+            setFunctionModule(modules, isFunction, x + j, y + i, max(abs(i), abs(j)) != 1);
         }
     }
 }
 
 // Draws two copies of the format bits (with its own error correction code)
 // based on the given mask and this object's error correction level field.
-static void drawFormatBits(BitBucket *modules, BitBucket *isFunction,
-                           uint8_t ecc, uint8_t mask) {
+static void drawFormatBits(BitBucket *modules, BitBucket *isFunction, uint8_t ecc, uint8_t mask)
+{
     uint8_t size = modules->bitOffsetOrWidth;
 
     // Calculate error correction code and pack bits
@@ -403,19 +400,16 @@ static void drawFormatBits(BitBucket *modules, BitBucket *isFunction,
     setFunctionModule(modules, isFunction, 7, 8, ((data >> 8) & 1) != 0);
 
     for (int8_t i = 9; i < 15; i++) {
-        setFunctionModule(modules, isFunction, 14 - i, 8,
-                          ((data >> i) & 1) != 0);
+        setFunctionModule(modules, isFunction, 14 - i, 8, ((data >> i) & 1) != 0);
     }
 
     // Draw second copy
     for (int8_t i = 0; i <= 7; i++) {
-        setFunctionModule(modules, isFunction, size - 1 - i, 8,
-                          ((data >> i) & 1) != 0);
+        setFunctionModule(modules, isFunction, size - 1 - i, 8, ((data >> i) & 1) != 0);
     }
 
     for (int8_t i = 8; i < 15; i++) {
-        setFunctionModule(modules, isFunction, 8, size - 15 + i,
-                          ((data >> i) & 1) != 0);
+        setFunctionModule(modules, isFunction, 8, size - 15 + i, ((data >> i) & 1) != 0);
     }
 
     setFunctionModule(modules, isFunction, 8, size - 8, true);
@@ -424,8 +418,8 @@ static void drawFormatBits(BitBucket *modules, BitBucket *isFunction,
 // Draws two copies of the version bits (with its own error correction code),
 // based on this object's version field (which only has an effect for 7 <=
 // version <= 40).
-static void drawVersion(BitBucket *modules, BitBucket *isFunction,
-                        uint8_t version) {
+static void drawVersion(BitBucket *modules, BitBucket *isFunction, uint8_t version)
+{
     int8_t size = modules->bitOffsetOrWidth;
 
 #if LOCK_VERSION != 0 && LOCK_VERSION < 7
@@ -455,8 +449,8 @@ static void drawVersion(BitBucket *modules, BitBucket *isFunction,
 #endif
 }
 
-static void drawFunctionPatterns(BitBucket *modules, BitBucket *isFunction,
-                                 uint8_t version, uint8_t ecc) {
+static void drawFunctionPatterns(BitBucket *modules, BitBucket *isFunction, uint8_t version, uint8_t ecc)
+{
     uint8_t size = modules->bitOffsetOrWidth;
 
     // Draw the horizontal and vertical timing patterns
@@ -491,19 +485,16 @@ static void drawFunctionPatterns(BitBucket *modules, BitBucket *isFunction,
         alignPosition[0] = 6;
 
         uint8_t size = version * 4 + 17;
-        for (uint8_t i = 0, pos = size - 7; i < alignCount - 1;
-             i++, pos -= step) {
+        for (uint8_t i = 0, pos = size - 7; i < alignCount - 1; i++, pos -= step) {
             alignPosition[alignPositionIndex--] = pos;
         }
 
         for (uint8_t i = 0; i < alignCount; i++) {
             for (uint8_t j = 0; j < alignCount; j++) {
-                if ((i == 0 && j == 0) || (i == 0 && j == alignCount - 1) ||
-                    (i == alignCount - 1 && j == 0)) {
+                if ((i == 0 && j == 0) || (i == 0 && j == alignCount - 1) || (i == alignCount - 1 && j == 0)) {
                     continue;  // Skip the three finder corners
                 } else {
-                    drawAlignmentPattern(modules, isFunction, alignPosition[i],
-                                         alignPosition[j]);
+                    drawAlignmentPattern(modules, isFunction, alignPosition[i], alignPosition[j]);
                 }
             }
         }
@@ -512,17 +503,16 @@ static void drawFunctionPatterns(BitBucket *modules, BitBucket *isFunction,
 #endif
 
     // Draw configuration data
-    drawFormatBits(
-        modules, isFunction, ecc,
-        0);  // Dummy mask value; overwritten later in the constructor
+    drawFormatBits(modules, isFunction, ecc,
+                   0);  // Dummy mask value; overwritten later in the constructor
     drawVersion(modules, isFunction, version);
 }
 
 // Draws the given sequence of 8-bit codewords (data and error correction) onto
 // the entire data area of this QR Code symbol. Function modules need to be
 // marked off before this is called.
-static void drawCodewords(BitBucket *modules, BitBucket *isFunction,
-                          BitBucket *codewords) {
+static void drawCodewords(BitBucket *modules, BitBucket *isFunction, BitBucket *codewords)
+{
     uint32_t bitLength = codewords->bitOffsetOrWidth;
     uint8_t *data      = codewords->data;
 
@@ -532,8 +522,7 @@ static void drawCodewords(BitBucket *modules, BitBucket *isFunction,
     uint32_t i = 0;
 
     // Do the funny zigzag scan
-    for (int16_t right = size - 1; right >= 1;
-         right -= 2) {  // Index of right column in each column pair
+    for (int16_t right = size - 1; right >= 1; right -= 2) {  // Index of right column in each column pair
         if (right == 6) {
             right = 5;
         }
@@ -542,11 +531,9 @@ static void drawCodewords(BitBucket *modules, BitBucket *isFunction,
             for (int j = 0; j < 2; j++) {
                 uint8_t x    = right - j;  // Actual x coordinate
                 bool upwards = ((right & 2) == 0) ^ (x < 6);
-                uint8_t y =
-                    upwards ? size - 1 - vert : vert;  // Actual y coordinate
+                uint8_t y    = upwards ? size - 1 - vert : vert;  // Actual y coordinate
                 if (!bb_getBit(isFunction, x, y) && i < bitLength) {
-                    bb_setBit(modules, x, y,
-                              ((data[i >> 3] >> (7 - (i & 7))) & 1) != 0);
+                    bb_setBit(modules, x, y, ((data[i >> 3] >> (7 - (i & 7))) & 1) != 0);
                     i++;
                 }
                 // If there are any remainder bits (0 to 7), they are already
@@ -556,7 +543,7 @@ static void drawCodewords(BitBucket *modules, BitBucket *isFunction,
     }
 }
 
-//#pragma mark - Penalty Calculation
+// #pragma mark - Penalty Calculation
 
 #define PENALTY_N1 3
 #define PENALTY_N2 3
@@ -567,7 +554,8 @@ static void drawCodewords(BitBucket *modules, BitBucket *isFunction,
 // current modules. This is used by the automatic mask choice algorithm to find
 // the mask pattern that yields the lowest score.
 // @TODO: This can be optimized by working with the bytes instead of bits.
-static uint32_t getPenaltyScore(BitBucket *modules) {
+static uint32_t getPenaltyScore(BitBucket *modules)
+{
     uint32_t result = 0;
 
     uint8_t size = modules->bitOffsetOrWidth;
@@ -650,17 +638,17 @@ static uint32_t getPenaltyScore(BitBucket *modules) {
 
     // Find smallest k such that (45-5k)% <= dark/total <= (55+5k)%
     uint16_t total = size * size;
-    for (uint16_t k = 0;
-         black * 20 < (9 - k) * total || black * 20 > (11 + k) * total; k++) {
+    for (uint16_t k = 0; black * 20 < (9 - k) * total || black * 20 > (11 + k) * total; k++) {
         result += PENALTY_N4;
     }
 
     return result;
 }
 
-//#pragma mark - Reed-Solomon Generator
+// #pragma mark - Reed-Solomon Generator
 
-static uint8_t rs_multiply(uint8_t x, uint8_t y) {
+static uint8_t rs_multiply(uint8_t x, uint8_t y)
+{
     // Russian peasant multiplication
     // See: https://en.wikipedia.org/wiki/Ancient_Egyptian_multiplication
     uint16_t z = 0;
@@ -671,7 +659,8 @@ static uint8_t rs_multiply(uint8_t x, uint8_t y) {
     return z;
 }
 
-static void rs_init(uint8_t degree, uint8_t *coeff) {
+static void rs_init(uint8_t degree, uint8_t *coeff)
+{
     memset(coeff, 0, degree);
     coeff[degree - 1] = 1;
 
@@ -688,13 +677,13 @@ static void rs_init(uint8_t degree, uint8_t *coeff) {
                 coeff[j] ^= coeff[j + 1];
             }
         }
-        root = (root << 1) ^
-               ((root >> 7) * 0x11D);  // Multiply by 0x02 mod GF(2^8/0x11D)
+        root = (root << 1) ^ ((root >> 7) * 0x11D);  // Multiply by 0x02 mod GF(2^8/0x11D)
     }
 }
 
-static void rs_getRemainder(uint8_t degree, uint8_t *coeff, uint8_t *data,
-                            uint8_t length, uint8_t *result, uint8_t stride) {
+static void rs_getRemainder(uint8_t degree, uint8_t *coeff, uint8_t *data, uint8_t length, uint8_t *result,
+                            uint8_t stride)
+{
     // Compute the remainder by performing polynomial division
 
     // for (uint8_t i = 0; i < degree; i++) { result[] = 0; }
@@ -713,17 +702,16 @@ static void rs_getRemainder(uint8_t degree, uint8_t *coeff, uint8_t *data,
     }
 }
 
-//#pragma mark - QrCode
+// #pragma mark - QrCode
 
-static int8_t encodeDataCodewords(BitBucket *dataCodewords, const uint8_t *text,
-                                  uint16_t length, uint8_t version) {
+static int8_t encodeDataCodewords(BitBucket *dataCodewords, const uint8_t *text, uint16_t length, uint8_t version)
+{
     int8_t mode = MODE_BYTE;
 
     if (isNumeric((char *)text, length)) {
         mode = MODE_NUMERIC;
         bb_appendBits(dataCodewords, 1 << MODE_NUMERIC, 4);
-        bb_appendBits(dataCodewords, length,
-                      getModeBits(version, MODE_NUMERIC));
+        bb_appendBits(dataCodewords, length, getModeBits(version, MODE_NUMERIC));
 
         uint16_t accumData = 0;
         uint8_t accumCount = 0;
@@ -745,8 +733,7 @@ static int8_t encodeDataCodewords(BitBucket *dataCodewords, const uint8_t *text,
     } else if (isAlphanumeric((char *)text, length)) {
         mode = MODE_ALPHANUMERIC;
         bb_appendBits(dataCodewords, 1 << MODE_ALPHANUMERIC, 4);
-        bb_appendBits(dataCodewords, length,
-                      getModeBits(version, MODE_ALPHANUMERIC));
+        bb_appendBits(dataCodewords, length, getModeBits(version, MODE_ALPHANUMERIC));
 
         uint16_t accumData = 0;
         uint8_t accumCount = 0;
@@ -778,8 +765,8 @@ static int8_t encodeDataCodewords(BitBucket *dataCodewords, const uint8_t *text,
     return mode;
 }
 
-static void performErrorCorrection(uint8_t version, uint8_t ecc,
-                                   BitBucket *data) {
+static void performErrorCorrection(uint8_t version, uint8_t ecc, BitBucket *data)
+{
     // See: http://www.thonky.com/qr-code-tutorial/structure-final-message
 
 #if LOCK_VERSION == 0
@@ -829,8 +816,7 @@ static void performErrorCorrection(uint8_t version, uint8_t ecc,
         // Interleave long blocks
         uint16_t index = shortDataBlockLen * (numShortBlocks + 1);
         uint8_t stride = shortDataBlockLen;
-        for (uint8_t blockNum = 0; blockNum < numBlocks - numShortBlocks;
-             blockNum++) {
+        for (uint8_t blockNum = 0; blockNum < numBlocks - numShortBlocks; blockNum++) {
             result[offset++] = dataBytes[index];
 
             if (blockNum == 0) {
@@ -849,8 +835,7 @@ static void performErrorCorrection(uint8_t version, uint8_t ecc,
             blockSize++;
         }
 #endif
-        rs_getRemainder(blockEccLen, coeff, dataBytes, blockSize,
-                        &result[offset + blockNum], numBlocks);
+        rs_getRemainder(blockEccLen, coeff, dataBytes, blockSize, &result[offset + blockNum], numBlocks);
         dataBytes += blockSize;
     }
 
@@ -861,18 +846,18 @@ static void performErrorCorrection(uint8_t version, uint8_t ecc,
 // We store the Format bits tightly packed into a single byte (each of the 4
 // modes is 2 bits) The format bits can be determined by ECC_FORMAT_BITS >> (2 *
 // ecc)
-static const uint8_t ECC_FORMAT_BITS =
-    (0x02 << 6) | (0x03 << 4) | (0x00 << 2) | (0x01 << 0);
+static const uint8_t ECC_FORMAT_BITS = (0x02 << 6) | (0x03 << 4) | (0x00 << 2) | (0x01 << 0);
 
-//#pragma mark - Public QRCode functions
+// #pragma mark - Public QRCode functions
 
-uint16_t qrcode_getBufferSize(uint8_t version) {
+uint16_t qrcode_getBufferSize(uint8_t version)
+{
     return bb_getGridSizeBytes(4 * version + 17);
 }
 
 // @TODO: Return error if data is too big.
-int8_t qrcode_initBytes(QRCode *qrcode, uint8_t *modules, uint8_t version,
-                        uint8_t ecc, uint8_t *data, uint16_t length) {
+int8_t qrcode_initBytes(QRCode *qrcode, uint8_t *modules, uint8_t version, uint8_t ecc, uint8_t *data, uint16_t length)
+{
     uint8_t size    = version * 4 + 17;
     qrcode->version = version;
     qrcode->size    = size;
@@ -882,15 +867,12 @@ int8_t qrcode_initBytes(QRCode *qrcode, uint8_t *modules, uint8_t version,
     uint8_t eccFormatBits = (ECC_FORMAT_BITS >> (2 * ecc)) & 0x03;
 
 #if LOCK_VERSION == 0
-    uint16_t moduleCount = NUM_RAW_DATA_MODULES[version - 1];
-    uint16_t dataCapacity =
-        moduleCount / 8 -
-        NUM_ERROR_CORRECTION_CODEWORDS[eccFormatBits][version - 1];
+    uint16_t moduleCount  = NUM_RAW_DATA_MODULES[version - 1];
+    uint16_t dataCapacity = moduleCount / 8 - NUM_ERROR_CORRECTION_CODEWORDS[eccFormatBits][version - 1];
 #else
-    version              = LOCK_VERSION;
-    uint16_t moduleCount = NUM_RAW_DATA_MODULES;
-    uint16_t dataCapacity =
-        moduleCount / 8 - NUM_ERROR_CORRECTION_CODEWORDS[eccFormatBits];
+    version               = LOCK_VERSION;
+    uint16_t moduleCount  = NUM_RAW_DATA_MODULES;
+    uint16_t dataCapacity = moduleCount / 8 - NUM_ERROR_CORRECTION_CODEWORDS[eccFormatBits];
 #endif
 
     struct BitBucket codewords;
@@ -914,9 +896,7 @@ int8_t qrcode_initBytes(QRCode *qrcode, uint8_t *modules, uint8_t version,
     bb_appendBits(&codewords, 0, (8 - codewords.bitOffsetOrWidth % 8) % 8);
 
     // Pad with alternate bytes until data capacity is reached
-    for (uint8_t padByte = 0xEC;
-         codewords.bitOffsetOrWidth < (dataCapacity * 8);
-         padByte ^= 0xEC ^ 0x11) {
+    for (uint8_t padByte = 0xEC; codewords.bitOffsetOrWidth < (dataCapacity * 8); padByte ^= 0xEC ^ 0x11) {
         bb_appendBits(&codewords, padByte, 8);
     }
 
@@ -958,13 +938,13 @@ int8_t qrcode_initBytes(QRCode *qrcode, uint8_t *modules, uint8_t version,
     return 0;
 }
 
-int8_t qrcode_initText(QRCode *qrcode, uint8_t *modules, uint8_t version,
-                       uint8_t ecc, const char *data) {
-    return qrcode_initBytes(qrcode, modules, version, ecc, (uint8_t *)data,
-                            strlen(data));
+int8_t qrcode_initText(QRCode *qrcode, uint8_t *modules, uint8_t version, uint8_t ecc, const char *data)
+{
+    return qrcode_initBytes(qrcode, modules, version, ecc, (uint8_t *)data, strlen(data));
 }
 
-bool qrcode_getModule(QRCode *qrcode, uint8_t x, uint8_t y) {
+bool qrcode_getModule(QRCode *qrcode, uint8_t x, uint8_t y)
+{
     if (x >= qrcode->size || y >= qrcode->size) {
         return false;
     }

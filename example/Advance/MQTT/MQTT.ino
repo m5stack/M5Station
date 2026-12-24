@@ -32,27 +32,27 @@ void setupWifi();
 void callback(char* topic, byte* payload, unsigned int length);
 void reConnect();
 
-void setup() {
+void setup()
+{
     M5.begin();
     M5.Lcd.setRotation(3);
     setupWifi();
     client.setServer(mqtt_server,
-                     1883);  // Sets the server details.  配置所连接的服务器
-    client.setCallback(
-        callback);  // Sets the message callback function.  设置消息回调函数
+                     1883);        // Sets the server details.  配置所连接的服务器
+    client.setCallback(callback);  // Sets the message callback function.  设置消息回调函数
 }
 
-void loop() {
+void loop()
+{
     if (!client.connected()) {
         reConnect();
     }
     client.loop();  // This function is called periodically to allow clients to
                     // process incoming messages and maintain connections to the
                     // server.
-    //定期调用此函数，以允许主机处理传入消息并保持与服务器的连接
+    // 定期调用此函数，以允许主机处理传入消息并保持与服务器的连接
 
-    unsigned long now =
-        millis();  // Obtain the host startup duration.  获取主机开机时长
+    unsigned long now = millis();  // Obtain the host startup duration.  获取主机开机时长
     if (now - lastMsg > 2000) {
         lastMsg = now;
         ++value;
@@ -70,11 +70,11 @@ void loop() {
     }
 }
 
-void setupWifi() {
+void setupWifi()
+{
     delay(10);
     M5.Lcd.printf("Connecting to %s", ssid);
-    WiFi.mode(
-        WIFI_STA);  // Set the mode to WiFi station mode.  设置模式为WIFI站模式
+    WiFi.mode(WIFI_STA);         // Set the mode to WiFi station mode.  设置模式为WIFI站模式
     WiFi.begin(ssid, password);  // Start Wifi connection.  开始wifi连接
 
     while (WiFi.status() != WL_CONNECTED) {
@@ -84,7 +84,8 @@ void setupWifi() {
     M5.Lcd.printf("\nSuccess\n");
 }
 
-void callback(char* topic, byte* payload, unsigned int length) {
+void callback(char* topic, byte* payload, unsigned int length)
+{
     M5.Lcd.print("Message arrived [");
     M5.Lcd.print(topic);
     M5.Lcd.print("] ");
@@ -94,7 +95,8 @@ void callback(char* topic, byte* payload, unsigned int length) {
     M5.Lcd.println();
 }
 
-void reConnect() {
+void reConnect()
+{
     while (!client.connected()) {
         M5.Lcd.print("Attempting MQTT connection...");
         // Create a random client ID.  创建一个随机的客户端ID

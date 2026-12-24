@@ -19,171 +19,155 @@
 
 #include "RS485.h"
 
-RS485Class::RS485Class(HardwareSerial& hwSerial, int txPin, int dePin, int rePin) :
-  _serial(&hwSerial),
-  _txPin(txPin),
-  _dePin(dePin),
-  _rePin(rePin),
-  _transmisionBegun(false)
-{
+RS485Class::RS485Class(HardwareSerial& hwSerial, int txPin, int dePin,
+                       int rePin)
+    : _serial(&hwSerial),
+      _txPin(txPin),
+      _dePin(dePin),
+      _rePin(rePin),
+      _transmisionBegun(false) {
 }
 
-void RS485Class::begin(unsigned long baudrate)
-{
-  begin(baudrate, SERIAL_8N1, RS485_DEFAULT_PRE_DELAY, RS485_DEFAULT_POST_DELAY);
+void RS485Class::begin(unsigned long baudrate) {
+    begin(baudrate, SERIAL_8N1, RS485_DEFAULT_PRE_DELAY,
+          RS485_DEFAULT_POST_DELAY);
 }
 
-void RS485Class::begin(unsigned long baudrate, int predelay, int postdelay)
-{
-  begin(baudrate, SERIAL_8N1, predelay, postdelay);
+void RS485Class::begin(unsigned long baudrate, int predelay, int postdelay) {
+    begin(baudrate, SERIAL_8N1, predelay, postdelay);
 }
 
-void RS485Class::begin(unsigned long baudrate, RS485_SER_CONF_TYPE config)
-{
-  begin(baudrate, config, RS485_DEFAULT_PRE_DELAY, RS485_DEFAULT_POST_DELAY);
+void RS485Class::begin(unsigned long baudrate, RS485_SER_CONF_TYPE config) {
+    begin(baudrate, config, RS485_DEFAULT_PRE_DELAY, RS485_DEFAULT_POST_DELAY);
 }
 
-void RS485Class::begin(unsigned long baudrate, RS485_SER_CONF_TYPE config, int predelay, int postdelay)
-{
-  _baudrate = baudrate;
-  _config = config;
+void RS485Class::begin(unsigned long baudrate, RS485_SER_CONF_TYPE config,
+                       int predelay, int postdelay) {
+    _baudrate = baudrate;
+    _config   = config;
 
-  // Set only if not already initialized with ::setDelays
-  _predelay = _predelay == 0 ? predelay : _predelay;
-  _postdelay = _postdelay == 0 ? postdelay : _postdelay;
+    // Set only if not already initialized with ::setDelays
+    _predelay  = _predelay == 0 ? predelay : _predelay;
+    _postdelay = _postdelay == 0 ? postdelay : _postdelay;
 
-  if (_dePin > -1) {
-    pinMode(_dePin, OUTPUT);
-    digitalWrite(_dePin, LOW);
-  }
+    if (_dePin > -1) {
+        pinMode(_dePin, OUTPUT);
+        digitalWrite(_dePin, LOW);
+    }
 
-  if (_rePin > -1) {
-    pinMode(_rePin, OUTPUT);
-    digitalWrite(_rePin, HIGH);
-  }
+    if (_rePin > -1) {
+        pinMode(_rePin, OUTPUT);
+        digitalWrite(_rePin, HIGH);
+    }
 
-  _transmisionBegun = false;
+    _transmisionBegun = false;
 
-  _serial->begin(baudrate, SERIAL_8N1, 33, 23);  // Here.
+    _serial->begin(baudrate, SERIAL_8N1, 33, 23);  // Here.
 }
 
-void RS485Class::end()
-{
-  _serial->end();
+void RS485Class::end() {
+    _serial->end();
 
-  if (_rePin > -1) {
-    digitalWrite(_rePin, LOW);
-    pinMode(_dePin, INPUT);
-  }
-  
-  if (_dePin > -1) {
-    digitalWrite(_dePin, LOW);
-    pinMode(_rePin, INPUT);
-  }
+    if (_rePin > -1) {
+        digitalWrite(_rePin, LOW);
+        pinMode(_dePin, INPUT);
+    }
+
+    if (_dePin > -1) {
+        digitalWrite(_dePin, LOW);
+        pinMode(_rePin, INPUT);
+    }
 }
 
-int RS485Class::available()
-{
-  return _serial->available();
+int RS485Class::available() {
+    return _serial->available();
 }
 
-int RS485Class::peek()
-{
-  return _serial->peek();
+int RS485Class::peek() {
+    return _serial->peek();
 }
 
-int RS485Class::read(void)
-{
-  return _serial->read();
+int RS485Class::read(void) {
+    return _serial->read();
 }
 
-void RS485Class::flush()
-{
-  return _serial->flush();
+void RS485Class::flush() {
+    return _serial->flush();
 }
 
-size_t RS485Class::write(uint8_t b)
-{
-  if (!_transmisionBegun) {
-    setWriteError();
-    return 0;
-  }
+size_t RS485Class::write(uint8_t b) {
+    if (!_transmisionBegun) {
+        setWriteError();
+        return 0;
+    }
 
-  return _serial->write(b);
+    return _serial->write(b);
 }
 
-RS485Class::operator bool()
-{
-  return true;
+RS485Class::operator bool() {
+    return true;
 }
 
-void RS485Class::beginTransmission()
-{
-  if (_dePin > -1) {
-    digitalWrite(_dePin, HIGH);
-    if (_predelay) delayMicroseconds(_predelay);
-  }
+void RS485Class::beginTransmission() {
+    if (_dePin > -1) {
+        digitalWrite(_dePin, HIGH);
+        if (_predelay) delayMicroseconds(_predelay);
+    }
 
-  _transmisionBegun = true;
+    _transmisionBegun = true;
 }
 
-void RS485Class::endTransmission()
-{
-  _serial->flush();
+void RS485Class::endTransmission() {
+    _serial->flush();
 
-  if (_dePin > -1) {
-    if (_postdelay) delayMicroseconds(_postdelay);
-    digitalWrite(_dePin, LOW);
-  }
+    if (_dePin > -1) {
+        if (_postdelay) delayMicroseconds(_postdelay);
+        digitalWrite(_dePin, LOW);
+    }
 
-  _transmisionBegun = false;
+    _transmisionBegun = false;
 }
 
-void RS485Class::receive()
-{
-  if (_rePin > -1) {
-    digitalWrite(_rePin, LOW);
-  }
+void RS485Class::receive() {
+    if (_rePin > -1) {
+        digitalWrite(_rePin, LOW);
+    }
 }
 
-void RS485Class::noReceive()
-{
-  if (_rePin > -1) {
-    digitalWrite(_rePin, HIGH);
-  }
+void RS485Class::noReceive() {
+    if (_rePin > -1) {
+        digitalWrite(_rePin, HIGH);
+    }
 }
 
-void RS485Class::sendBreak(unsigned int duration)
-{
-  _serial->flush();
-  _serial->end();
-  pinMode(_txPin, OUTPUT);
-  digitalWrite(_txPin, LOW);
-  delay(duration);
-  _serial->begin(_baudrate, _config);
+void RS485Class::sendBreak(unsigned int duration) {
+    _serial->flush();
+    _serial->end();
+    pinMode(_txPin, OUTPUT);
+    digitalWrite(_txPin, LOW);
+    delay(duration);
+    _serial->begin(_baudrate, _config);
 }
 
-void RS485Class::sendBreakMicroseconds(unsigned int duration)
-{
-  _serial->flush();
-  _serial->end();
-  pinMode(_txPin, OUTPUT);
-  digitalWrite(_txPin, LOW);
-  delayMicroseconds(duration);
-  _serial->begin(_baudrate, _config);
+void RS485Class::sendBreakMicroseconds(unsigned int duration) {
+    _serial->flush();
+    _serial->end();
+    pinMode(_txPin, OUTPUT);
+    digitalWrite(_txPin, LOW);
+    delayMicroseconds(duration);
+    _serial->begin(_baudrate, _config);
 }
 
-void RS485Class::setPins(int txPin, int dePin, int rePin)
-{
-  _txPin = txPin;
-  _dePin = dePin;
-  _rePin = rePin;
+void RS485Class::setPins(int txPin, int dePin, int rePin) {
+    _txPin = txPin;
+    _dePin = dePin;
+    _rePin = rePin;
 }
 
-void RS485Class::setDelays(int predelay, int postdelay)
-{
-  _predelay = predelay;
-  _postdelay = postdelay;
+void RS485Class::setDelays(int predelay, int postdelay) {
+    _predelay  = predelay;
+    _postdelay = postdelay;
 }
 
-RS485Class RS485(Serial, RS485_DEFAULT_TX_PIN, RS485_DEFAULT_DE_PIN, RS485_DEFAULT_RE_PIN);
+RS485Class RS485(Serial, RS485_DEFAULT_TX_PIN, RS485_DEFAULT_DE_PIN,
+                 RS485_DEFAULT_RE_PIN);

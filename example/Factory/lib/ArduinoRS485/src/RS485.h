@@ -23,22 +23,22 @@
 #include <Arduino.h>
 #include "RS485_defs.h"
 
-
 class RS485Class : public Stream {
-  public:
+   public:
     RS485Class(HardwareSerial& hwSerial, int txPin, int dePin, int rePin);
 
     virtual void begin(unsigned long baudrate);
     virtual void begin(unsigned long baudrate, RS485_SER_CONF_TYPE config);
     virtual void begin(unsigned long baudrate, int predelay, int postdelay);
-    virtual void begin(unsigned long baudrate, RS485_SER_CONF_TYPE config, int predelay, int postdelay);
+    virtual void begin(unsigned long baudrate, RS485_SER_CONF_TYPE config,
+                       int predelay, int postdelay);
     virtual void end();
     virtual int available();
     virtual int peek();
     virtual int read(void);
     virtual void flush();
     virtual size_t write(uint8_t b);
-    using Print::write; // pull in write(str) and write(buf, size) from Print
+    using Print::write;  // pull in write(str) and write(buf, size) from Print
     virtual operator bool();
 
     void beginTransmission();
@@ -53,12 +53,12 @@ class RS485Class : public Stream {
 
     void setDelays(int predelay, int postdelay);
 
-  private:
+   private:
     HardwareSerial* _serial;
     int _txPin;
     int _dePin;
     int _rePin;
-    int _predelay = 0;
+    int _predelay  = 0;
     int _postdelay = 0;
 
     bool _transmisionBegun;

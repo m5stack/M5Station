@@ -19,7 +19,8 @@ const char* ssid     = "M5-2.4G";
 const char* password = "Office@888888";
 const char* token    = "";
 
-void setup() {
+void setup()
+{
     M5.begin();  // Initialize M5Stack
     M5.Lcd.setRotation(3);
     if (setupWifi(ssid, password)) {  // Connect to wifi.  连接到wifi
@@ -29,7 +30,8 @@ void setup() {
     }
 }
 
-void loop() {
+void loop()
+{
     // Save the data 20 to the top of the testData topic queue.  保存数据20至
     // testData 队列首位
     if (setData(token, "testData", 20)) {

@@ -12,12 +12,11 @@
 M5GFX display;
 M5Canvas canvas(&display);
 
+bool factory_mode = true;  // 正常运行模式，只显示LOGO，呼吸灯
 
-bool factory_mode = true; // 正常运行模式，只显示LOGO，呼吸灯
-
-xSemaphoreHandle tMutex = NULL;
-test_mode_t mode = GPIO_TEST;
-test_mode_t last_mode = GPIO_TEST;
+xSemaphoreHandle tMutex       = NULL;
+test_mode_t mode              = GPIO_TEST;
+test_mode_t last_mode         = GPIO_TEST;
 time_t reverse_io_lasttime    = 0;
 time_t power_control_lasttime = 0;
 bool port_pin_flag            = 0;
@@ -25,8 +24,8 @@ bool port_power_flag          = 0;
 bool has_imu_flag             = 0;
 int rssi                      = 0;
 String ssid;
-uint8_t wifi_scan_flag        = 0;
-uint8_t wifi_scan_num         = 0;
+uint8_t wifi_scan_flag = 0;
+uint8_t wifi_scan_num  = 0;
 
 uint8_t port_pin_table[] = {PORTA_SDA_PIN,  PORTA_SCL_PIN,  PORTB1_IO1_PIN,
                             PORTB2_IO1_PIN, PORTC1_TXD_PIN, PORTC1_RXD_PIN,
@@ -106,17 +105,17 @@ void setup() {
     display.drawBitmap(0, 0, 240, 135, img_startup);
 
     for (size_t i = 0; i < 7; i++) {
-        NeoPixel[i]     = CRGB(255, 0, 0);
+        NeoPixel[i] = CRGB(255, 0, 0);
         FastLED.show();
         delay(50);
     }
     for (size_t i = 0; i < 7; i++) {
-        NeoPixel[i]     = CRGB(0, 255, 0);
+        NeoPixel[i] = CRGB(0, 255, 0);
         FastLED.show();
         delay(50);
     }
     for (size_t i = 0; i < 7; i++) {
-        NeoPixel[i]     = CRGB(0, 0, 255);
+        NeoPixel[i] = CRGB(0, 0, 255);
         FastLED.show();
         delay(50);
     }
@@ -173,7 +172,7 @@ void setup() {
     adc_chars = (esp_adc_cal_characteristics_t *)calloc(
         1, sizeof(esp_adc_cal_characteristics_t));
     esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_11, ADC_WIDTH_BIT_12,
-                            3300, adc_chars);
+                             3300, adc_chars);
 
     // usb_vref = get_battery_voltage();
     for (size_t i = 0; i < 5; i++) {
@@ -181,12 +180,10 @@ void setup() {
     }
 
     usb_vref = usb_vref / 5.0f / 1000.0f;
-
 }
 
 static int color = 0;
 void loop() {
-
     if (mode != last_mode) {
         last_mode = mode;
         canvas.fillSprite(BLACK);

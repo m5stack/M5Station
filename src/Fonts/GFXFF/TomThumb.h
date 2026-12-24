@@ -467,5 +467,4 @@ const GFXglyph TomThumbGlyphs[] PROGMEM = {
 #endif                     /* (TOMTHUMB_USE_EXTENDED) */
 };
 
-const GFXfont TomThumb PROGMEM = {(uint8_t *)TomThumbBitmaps,
-                                  (GFXglyph *)TomThumbGlyphs, 0x20, 0x7E, 6};
+const GFXfont TomThumb PROGMEM = {(uint8_t *)TomThumbBitmaps, (GFXglyph *)TomThumbGlyphs, 0x20, 0x7E, 6};

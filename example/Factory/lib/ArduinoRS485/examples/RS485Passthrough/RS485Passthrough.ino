@@ -1,7 +1,8 @@
 /*
   RS-485 Passthrough
 
-  This sketch relays data sent and received between the Serial port and the RS-485 interface
+  This sketch relays data sent and received between the Serial port and the
+  RS-485 interface
 
   Circuit:
    - MKR board
@@ -23,22 +24,22 @@
 #include <ArduinoRS485.h>
 
 void setup() {
-  Serial.begin(9600);
-  RS485.begin(9600);
+    Serial.begin(9600);
+    RS485.begin(9600);
 
-  // enable transmission, can be disabled with: RS485.endTransmission();
-  RS485.beginTransmission();
+    // enable transmission, can be disabled with: RS485.endTransmission();
+    RS485.beginTransmission();
 
-  // enable reception, can be disabled with: RS485.noReceive();
-  RS485.receive();
+    // enable reception, can be disabled with: RS485.noReceive();
+    RS485.receive();
 }
 
 void loop() {
-  if (Serial.available()) {
-    RS485.write(Serial.read());
-  }
+    if (Serial.available()) {
+        RS485.write(Serial.read());
+    }
 
-  if (RS485.available()) {
-    Serial.write(RS485.read());
-  }
+    if (RS485.available()) {
+        Serial.write(RS485.read());
+    }
 }

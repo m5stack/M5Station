@@ -19,17 +19,16 @@
 #include "RTC.h"
 
 class M5Station {
-   public:
+public:
     M5Station();
-    void begin(bool LCDEnable = true, bool SerialEnable = true,
-               bool I2CEnable = false, mbus_mode_t mode = kMBusModeOutput);
+    void begin(bool LCDEnable = true, bool SerialEnable = true, bool I2CEnable = false,
+               mbus_mode_t mode = kMBusModeOutput);
     void update();
 
     void shutdown();
     int shutdown(int seconds);
     int shutdown(const RTC_TimeTypeDef &RTC_TimeStruct);
-    int shutdown(const RTC_DateTypeDef &RTC_DateStruct,
-                 const RTC_TimeTypeDef &RTC_TimeStruct);
+    int shutdown(const RTC_DateTypeDef &RTC_DateStruct, const RTC_TimeTypeDef &RTC_TimeStruct);
 
     AXP192 Axp;
 
@@ -59,7 +58,7 @@ class M5Station {
     // void setWakeupButton(uint8_t button) __attribute__((deprecated));
     // void powerOFF() __attribute__((deprecated));
 
-   private:
+private:
     bool isInited;
 };
 

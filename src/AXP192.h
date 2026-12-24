@@ -19,7 +19,7 @@ typedef enum {
 } mbus_mode_t;
 
 class AXP192 {
-   public:
+public:
     enum CHGCurrent {
         kCHG_100mA = 0,
         kCHG_190mA,
@@ -115,7 +115,7 @@ class AXP192 {
     uint8_t GetGPIOOutput();
     void SetGroovePower(uint8_t mask, GroovePower state);
 
-   private:
+private:
     void Write1Byte(uint8_t Addr, uint8_t Data);
     uint8_t Read8bit(uint8_t Addr);
     uint16_t Read12Bit(uint8_t Addr);

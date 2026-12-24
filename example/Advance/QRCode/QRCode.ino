@@ -12,7 +12,8 @@
 */
 #include <M5Station.h>
 
-void setup() {
+void setup()
+{
     M5.begin();
     M5.Lcd.qrcode("http://www.m5stack.com", 50, 0,
                   135);  // Create a QR code with a width of 135 QR code  at (0,
@@ -21,5 +22,6 @@ void setup() {
     // characters.  请根据字符数量选择合适的二维码版本
 }
 
-void loop() {
+void loop()
+{
 }

@@ -14,7 +14,8 @@
 */
 #include <M5Station.h>
 
-void setup() {
+void setup()
+{
     M5.begin();
     // For HY2.0-4P
     Wire.begin();  // Init wire and join the I2C network.
@@ -23,16 +24,16 @@ void setup() {
     // Wire1.begin(0,26);
     // Wire.begin(21, 22); //Detect internal I2C, if this sentence is not added,
     // it will detect external I2C.  检测内部I2C,若不加此句为检测外部I2C
-    M5.Lcd.setRotation(3);  // Rotate the screen.  旋转屏幕
-    M5.Lcd.setTextColor(
-        YELLOW);  // Set the font color to yellow.  设置字体颜色为黄色
+    M5.Lcd.setRotation(3);                  // Rotate the screen.  旋转屏幕
+    M5.Lcd.setTextColor(YELLOW);            // Set the font color to yellow.  设置字体颜色为黄色
     M5.Lcd.println("M5StickC I2C Tester");  // Print a string on the screen.
                                             // 在屏幕上打印字符串
 }
 
 int textColor = YELLOW;
 
-void loop() {
+void loop()
+{
     int address;
     int error;
     int error1;
@@ -40,9 +41,8 @@ void loop() {
     M5.Lcd.println("scanning Address [HEX]");
 
     for (address = 1; address < 127; address++) {
-        Wire.beginTransmission(
-            address);  // Data transmission to the specified device address
-                       // starts.   开始向指定的设备地址进行传输数据
+        Wire.beginTransmission(address);  // Data transmission to the specified device address
+                                          // starts.   开始向指定的设备地址进行传输数据
         Wire1.beginTransmission(address);
         error = Wire.endTransmission(); /*Stop data transmission with the slave.
                   停止与从机的数据传输 0: success.  成功 1: The amount of data

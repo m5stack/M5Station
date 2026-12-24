@@ -48,13 +48,12 @@ uint8_t readByte(void);
 // GPIO parallel input/output control
 void busDir(uint32_t mask, uint8_t mode);
 
-inline void TFT_eSPI::spi_begin(void) {
-#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && \
-    !defined(ESP32_PARALLEL)
+inline void TFT_eSPI::spi_begin(void)
+{
+#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && !defined(ESP32_PARALLEL)
     if (locked) {
         locked = false;
-        spi.beginTransaction(
-            SPISettings(SPI_FREQUENCY, MSBFIRST, TFT_SPI_MODE));
+        spi.beginTransaction(SPISettings(SPI_FREQUENCY, MSBFIRST, TFT_SPI_MODE));
         CS_L;
     }
 #else
@@ -65,9 +64,9 @@ inline void TFT_eSPI::spi_begin(void) {
 #endif
 }
 
-inline void TFT_eSPI::spi_end(void) {
-#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && \
-    !defined(ESP32_PARALLEL)
+inline void TFT_eSPI::spi_end(void)
+{
+#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && !defined(ESP32_PARALLEL)
     if (!inTransaction) {
         if (!locked) {
             locked = true;
@@ -83,13 +82,12 @@ inline void TFT_eSPI::spi_end(void) {
 #endif
 }
 
-inline void TFT_eSPI::spi_begin_read(void) {
-#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && \
-    !defined(ESP32_PARALLEL)
+inline void TFT_eSPI::spi_begin_read(void)
+{
+#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && !defined(ESP32_PARALLEL)
     if (locked) {
         locked = false;
-        spi.beginTransaction(
-            SPISettings(SPI_READ_FREQUENCY, MSBFIRST, TFT_SPI_MODE));
+        spi.beginTransaction(SPISettings(SPI_READ_FREQUENCY, MSBFIRST, TFT_SPI_MODE));
         CS_L;
     }
 #else
@@ -103,9 +101,9 @@ inline void TFT_eSPI::spi_begin_read(void) {
 #endif
 }
 
-inline void TFT_eSPI::spi_end_read(void) {
-#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && \
-    !defined(ESP32_PARALLEL)
+inline void TFT_eSPI::spi_end_read(void)
+{
+#if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS) && !defined(ESP32_PARALLEL)
     if (!inTransaction) {
         if (!locked) {
             locked = true;
@@ -124,17 +122,16 @@ inline void TFT_eSPI::spi_end_read(void) {
 #endif
 }
 
-#if defined(TOUCH_CS) && \
-    defined(SPI_TOUCH_FREQUENCY)  // && !defined(ESP32_PARALLEL)
+#if defined(TOUCH_CS) && defined(SPI_TOUCH_FREQUENCY)  // && !defined(ESP32_PARALLEL)
 
-inline void TFT_eSPI::spi_begin_touch(void) {
+inline void TFT_eSPI::spi_begin_touch(void)
+{
     CS_H;  // Just in case it has been left low
 
 #if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS)
     if (locked) {
         locked = false;
-        spi.beginTransaction(
-            SPISettings(SPI_TOUCH_FREQUENCY, MSBFIRST, SPI_MODE0));
+        spi.beginTransaction(SPISettings(SPI_TOUCH_FREQUENCY, MSBFIRST, SPI_MODE0));
     }
 #else
     spi.setFrequency(SPI_TOUCH_FREQUENCY);
@@ -147,7 +144,8 @@ inline void TFT_eSPI::spi_begin_touch(void) {
     T_CS_L;
 }
 
-inline void TFT_eSPI::spi_end_touch(void) {
+inline void TFT_eSPI::spi_end_touch(void)
+{
     T_CS_H;
 
 #if defined(SPI_HAS_TRANSACTION) && defined(SUPPORT_TRANSACTIONS)
@@ -172,7 +170,8 @@ inline void TFT_eSPI::spi_end_touch(void) {
 ** Function name:           TFT_eSPI
 ** Description:             Constructor , we must use hardware SPI pins
 ***************************************************************************************/
-TFT_eSPI::TFT_eSPI(int16_t w, int16_t h) {
+TFT_eSPI::TFT_eSPI(int16_t w, int16_t h)
+{
 // The control pins are deliberately set to the inactive state (CS high) as
 // setup() might call and initialise other SPI peripherals which would could
 // cause conflicts if CS is floating or undefined.
@@ -199,9 +198,8 @@ TFT_eSPI::TFT_eSPI(int16_t w, int16_t h) {
 
 #ifdef TFT_RST
     if (TFT_RST >= 0) {
-        digitalWrite(
-            TFT_RST,
-            HIGH);  // Set high, do not share pin with another SPI device
+        digitalWrite(TFT_RST,
+                     HIGH);  // Set high, do not share pin with another SPI device
         pinMode(TFT_RST, OUTPUT);
     }
 #endif
@@ -233,22 +231,20 @@ TFT_eSPI::TFT_eSPI(int16_t w, int16_t h) {
 
 #endif
 
-    _init_width = _width =
-        w;  // Set by specific xxxxx_Defines.h file or by users sketch
-    _init_height = _height =
-        h;  // Set by specific xxxxx_Defines.h file or by users sketch
-    rotation = 0;
+    _init_width = _width = w;    // Set by specific xxxxx_Defines.h file or by users sketch
+    _init_height = _height = h;  // Set by specific xxxxx_Defines.h file or by users sketch
+    rotation               = 0;
     cursor_y = cursor_x = 0;
     textfont            = 1;
     textsize            = 1;
-    textcolor = bitmap_fg = 0xFFFF;    // White
-    textbgcolor = bitmap_bg = 0x0000;  // Black
-    padX                    = 0;       // No padding
-    isDigits                = false;   // No bounding box adjustment
-    textwrapX = true;   // Wrap text at end of line when using print stream
-    textwrapY = false;  // Wrap text at bottom of screen when using print stream
-    textdatum = TL_DATUM;  // Top Left text alignment is default
-    fontsloaded = 0;
+    textcolor = bitmap_fg = 0xFFFF;      // White
+    textbgcolor = bitmap_bg = 0x0000;    // Black
+    padX                    = 0;         // No padding
+    isDigits                = false;     // No bounding box adjustment
+    textwrapX               = true;      // Wrap text at end of line when using print stream
+    textwrapY               = false;     // Wrap text at bottom of screen when using print stream
+    textdatum               = TL_DATUM;  // Top Left text alignment is default
+    fontsloaded             = 0;
 
     _swapBytes = false;  // Do not swap colour bytes by default
 
@@ -302,7 +298,8 @@ TFT_eSPI::TFT_eSPI(int16_t w, int16_t h) {
 ** Function name:           begin
 ** Description:             Included for backwards compatibility
 ***************************************************************************************/
-void TFT_eSPI::begin(uint8_t tc) {
+void TFT_eSPI::begin(uint8_t tc)
+{
     init(tc);
 }
 
@@ -310,7 +307,8 @@ void TFT_eSPI::begin(uint8_t tc) {
 ** Function name:           init (tc is tab colour for ST7735 displays only)
 ** Description:             Reset, then initialise the TFT display registers
 ***************************************************************************************/
-void TFT_eSPI::init(uint8_t tc) {
+void TFT_eSPI::init(uint8_t tc)
+{
     if (_booted) {
 #if !defined(ESP32)
 #ifdef TFT_CS
@@ -471,7 +469,8 @@ void TFT_eSPI::init(uint8_t tc) {
 ** Description:             rotate the screen orientation m = 0-3 or 4-7 for BMP
 *drawing
 ***************************************************************************************/
-void TFT_eSPI::setRotation(uint8_t m) {
+void TFT_eSPI::setRotation(uint8_t m)
+{
     spi_begin();
 
     // This loads the driver specific rotation code  <<<<<<<<<<<<<<<<<<<<< ADD
@@ -525,7 +524,8 @@ void TFT_eSPI::setRotation(uint8_t m) {
 ** Description:             Get initialisation commands from FLASH and send to
 *TFT
 ***************************************************************************************/
-void TFT_eSPI::commandList(const uint8_t *addr) {
+void TFT_eSPI::commandList(const uint8_t *addr)
+{
     uint8_t numCommands;
     uint8_t numArgs;
     uint8_t ms;
@@ -536,8 +536,8 @@ void TFT_eSPI::commandList(const uint8_t *addr) {
     {
         writecommand(pgm_read_byte(addr++));  // Read, issue command
         numArgs = pgm_read_byte(addr++);      // Number of args to follow
-        ms      = numArgs & TFT_INIT_DELAY;  // If hibit set, delay follows args
-        numArgs &= ~TFT_INIT_DELAY;          // Mask out delay bit
+        ms      = numArgs & TFT_INIT_DELAY;   // If hibit set, delay follows args
+        numArgs &= ~TFT_INIT_DELAY;           // Mask out delay bit
 
         while (numArgs--)  // For each argument...
         {
@@ -555,7 +555,8 @@ void TFT_eSPI::commandList(const uint8_t *addr) {
 ** Function name:           spiwrite
 ** Description:             Write 8 bits to SPI port (legacy support only)
 ***************************************************************************************/
-void TFT_eSPI::spiwrite(uint8_t c) {
+void TFT_eSPI::spiwrite(uint8_t c)
+{
     tft_Write_8(c);
 }
 
@@ -563,7 +564,8 @@ void TFT_eSPI::spiwrite(uint8_t c) {
 ** Function name:           writecommand
 ** Description:             Send an 8 bit command to the TFT
 ***************************************************************************************/
-void TFT_eSPI::writecommand(uint8_t c) {
+void TFT_eSPI::writecommand(uint8_t c)
+{
     spi_begin();  // CS_L;
 
     DC_C;
@@ -579,7 +581,8 @@ void TFT_eSPI::writecommand(uint8_t c) {
 ** Function name:           writedata
 ** Description:             Send a 8 bit data value to the TFT
 ***************************************************************************************/
-void TFT_eSPI::writedata(uint8_t d) {
+void TFT_eSPI::writedata(uint8_t d)
+{
     spi_begin();  // CS_L;
 
     DC_D;  // Play safe, but should already be in data mode
@@ -596,7 +599,8 @@ void TFT_eSPI::writedata(uint8_t d) {
 ** Description:             Read a 8 bit data value from an indexed command
 *register
 ***************************************************************************************/
-uint8_t TFT_eSPI::readcommand8(uint8_t cmd_function, uint8_t index) {
+uint8_t TFT_eSPI::readcommand8(uint8_t cmd_function, uint8_t index)
+{
     uint8_t reg = 0;
 #ifdef ESP32_PARALLEL
 
@@ -643,7 +647,8 @@ uint8_t TFT_eSPI::readcommand8(uint8_t cmd_function, uint8_t index) {
 ** Description:             Read a 16 bit data value from an indexed command
 *register
 ***************************************************************************************/
-uint16_t TFT_eSPI::readcommand16(uint8_t cmd_function, uint8_t index) {
+uint16_t TFT_eSPI::readcommand16(uint8_t cmd_function, uint8_t index)
+{
     uint32_t reg;
 
     reg = (readcommand8(cmd_function, index + 0) << 8);
@@ -657,7 +662,8 @@ uint16_t TFT_eSPI::readcommand16(uint8_t cmd_function, uint8_t index) {
 ** Description:             Read a 32 bit data value from an indexed command
 *register
 ***************************************************************************************/
-uint32_t TFT_eSPI::readcommand32(uint8_t cmd_function, uint8_t index) {
+uint32_t TFT_eSPI::readcommand32(uint8_t cmd_function, uint8_t index)
+{
     uint32_t reg;
 
     reg = (readcommand8(cmd_function, index + 0) << 24);
@@ -673,7 +679,8 @@ uint32_t TFT_eSPI::readcommand32(uint8_t cmd_function, uint8_t index) {
 *"1101")
 ** Description:             Read 565 pixel colours from a pixel
 ***************************************************************************************/
-uint16_t TFT_eSPI::readPixel(int32_t x0, int32_t y0) {
+uint16_t TFT_eSPI::readPixel(int32_t x0, int32_t y0)
+{
 #if defined(ESP32_PARALLEL)
 
     readAddrWindow(x0, y0, 1, 1);  // Sets CS low
@@ -690,8 +697,7 @@ uint16_t TFT_eSPI::readPixel(int32_t x0, int32_t y0) {
 #if defined(ILI9341_DRIVER) | defined(ILI9488_DRIVER)  // Read 3 bytes
 
     // Read window pixel 24 bit RGB values and fill in LS bits
-    uint16_t rgb = ((readByte() & 0xF8) << 8) | ((readByte() & 0xFC) << 3) |
-                   (readByte() >> 3);
+    uint16_t rgb = ((readByte() & 0xF8) << 8) | ((readByte() & 0xFC) << 3) | (readByte() >> 3);
 
     CS_H;
 
@@ -727,7 +733,7 @@ uint16_t TFT_eSPI::readPixel(int32_t x0, int32_t y0) {
     // Dummy read to throw away don't care value
     tft_Read_8();
 
-    //#if !defined (ILI9488_DRIVER)
+    // #if !defined (ILI9488_DRIVER)
 
     // Read the 3 RGB bytes, colour is actually only in the top 6 bits of each
     // byte as the TFT stores colours as 18 bits
@@ -763,7 +769,8 @@ uint16_t TFT_eSPI::readPixel(int32_t x0, int32_t y0) {
 ** Description:             Read a byte from ESP32 8 bit data port
 ***************************************************************************************/
 // Bus MUST be set to input before calling this function!
-uint8_t readByte(void) {
+uint8_t readByte(void)
+{
     uint8_t b = 0;
 
 #ifdef ESP32_PARALLEL
@@ -793,7 +800,8 @@ uint8_t readByte(void) {
 *functions
 ** Description:             Set masked ESP32 GPIO pins to input or output
 ***************************************************************************************/
-void busDir(uint32_t mask, uint8_t mode) {
+void busDir(uint32_t mask, uint8_t mode)
+{
 #ifdef ESP32_PARALLEL
 
     // Supports GPIO 0 - 31 on ESP32 only
@@ -817,8 +825,8 @@ void busDir(uint32_t mask, uint8_t mode) {
 *"1101")
 ** Description:             Read 565 pixel colours from a defined area
 ***************************************************************************************/
-void TFT_eSPI::readRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                        uint16_t *data) {
+void TFT_eSPI::readRect(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t *data)
+{
     if ((x > _width) || (y > _height) || (w == 0) || (h == 0)) return;
 
 #if defined(ESP32_PARALLEL)
@@ -838,8 +846,7 @@ void TFT_eSPI::readRect(int32_t x, int32_t y, int32_t w, int32_t h,
     // Fetch the 24 bit RGB value
     while (len--) {
         // Assemble the RGB 16 bit colour
-        uint16_t rgb = ((readByte() & 0xF8) << 8) | ((readByte() & 0xFC) << 3) |
-                       (readByte() >> 3);
+        uint16_t rgb = ((readByte() & 0xF8) << 8) | ((readByte() & 0xFC) << 3) | (readByte() >> 3);
 
         // Swapped byte order for compatibility with pushRect()
         *data++ = (rgb << 8) | (rgb >> 8);
@@ -900,8 +907,7 @@ void TFT_eSPI::readRect(int32_t x, int32_t y, int32_t w, int32_t h,
 #endif
 
         // Swapped colour byte order for compatibility with pushRect()
-        *data++ =
-            (r & 0xF8) | (g & 0xE0) >> 5 | (b & 0xF8) << 5 | (g & 0x1C) << 11;
+        *data++ = (r & 0xF8) | (g & 0xE0) >> 5 | (b & 0xF8) << 5 | (g & 0x1C) << 11;
     }
 
     CS_H;
@@ -920,7 +926,8 @@ void TFT_eSPI::readRect(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             Software SPI to read bidirectional SDA line
 ***************************************************************************************/
 #if defined(ESP8266) && defined(TFT_SDA_READ)
-uint8_t TFT_eSPI::tft_Read_8(void) {
+uint8_t TFT_eSPI::tft_Read_8(void)
+{
     uint8_t ret  = 0;
     uint32_t reg = 0;
 
@@ -940,7 +947,8 @@ uint8_t TFT_eSPI::tft_Read_8(void) {
 ** Description:             Detach SPI from pin to permit software SPI
 ***************************************************************************************/
 #ifdef TFT_SDA_READ
-void TFT_eSPI::begin_SDA_Read(void) {
+void TFT_eSPI::begin_SDA_Read(void)
+{
 #ifdef ESP32
     pinMatrixOutDetach(TFT_MOSI, false, false);
     pinMode(TFT_MOSI, INPUT);
@@ -960,7 +968,8 @@ void TFT_eSPI::begin_SDA_Read(void) {
 ** Description:             Attach SPI pins after software SPI
 ***************************************************************************************/
 #ifdef TFT_SDA_READ
-void TFT_eSPI::end_SDA_Read(void) {
+void TFT_eSPI::end_SDA_Read(void)
+{
 #ifdef ESP32
     pinMode(TFT_MOSI, OUTPUT);
     pinMatrixOutAttach(TFT_MOSI, VSPID_OUT_IDX, false, false);
@@ -981,8 +990,8 @@ void TFT_eSPI::end_SDA_Read(void) {
 *"1101")
 ** Description:             push 565 pixel colours into a defined area
 ***************************************************************************************/
-void TFT_eSPI::pushRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                        uint16_t *data) {
+void TFT_eSPI::pushRect(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t *data)
+{
     // Function deprecated, remains for backwards compatibility
     // pushImage() is better as it will crop partly off-screen image blocks
     pushImage(x, y, w, h, data);
@@ -992,8 +1001,8 @@ void TFT_eSPI::pushRect(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Function name:           pushImage
 ** Description:             plot 16 bit colour sprite or image onto TFT
 ***************************************************************************************/
-void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
-                         uint16_t *data) {
+void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t *data)
+{
     if ((x >= _width) || (y >= _height)) return;
 
     int32_t dx = 0;
@@ -1038,8 +1047,8 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             plot 16 bit sprite or image with 1 colour being
 *transparent
 ***************************************************************************************/
-void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
-                         uint16_t *data, uint16_t transp) {
+void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t *data, uint16_t transp)
+{
     if ((x >= _width) || (y >= _height)) return;
 
     int32_t dx = 0;
@@ -1113,8 +1122,8 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Function name:           pushImage - for FLASH (PROGMEM) stored images
 ** Description:             plot 16 bit image
 ***************************************************************************************/
-void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
-                         const uint16_t *data) {
+void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h, const uint16_t *data)
+{
 #ifdef ESP32
     pushImage(x, y, w, h, (uint16_t *)data);
 #else
@@ -1183,8 +1192,8 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Function name:           pushImage - for FLASH (PROGMEM) stored images
 ** Description:             plot 16 bit image with 1 colour being transparent
 ***************************************************************************************/
-void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
-                         const uint16_t *data, uint16_t transp) {
+void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h, const uint16_t *data, uint16_t transp)
+{
 #ifdef ESP32
     pushImage(x, y, w, h, (uint16_t *)data, transp);
 #else
@@ -1265,8 +1274,8 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Function name:           pushImage
 ** Description:             plot 8 bit image or sprite using a line buffer
 ***************************************************************************************/
-void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
-                         uint8_t *data, bool bpp8) {
+void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h, uint8_t *data, bool bpp8)
+{
     if ((x >= _width) || (y >= (int32_t)_height)) return;
 
     int32_t dx = 0;
@@ -1299,8 +1308,7 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
     uint16_t lineBuf[dw];
 
     if (bpp8) {
-        uint8_t blue[] = {0, 11, 21,
-                          31};  // blue 2 to 5 bit colour lookup table
+        uint8_t blue[] = {0, 11, 21, 31};  // blue 2 to 5 bit colour lookup table
 
         _lastColor = -1;  // Set to illegal value
 
@@ -1320,8 +1328,7 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
                 // Shifts are slow so check if colour has changed first
                 if (color != _lastColor) {
                     //          =====Green===== ===============Red==============
-                    msbColor = (color & 0x1C) >> 2 | (color & 0xC0) >> 3 |
-                               (color & 0xE0);
+                    msbColor = (color & 0x1C) >> 2 | (color & 0xC0) >> 3 | (color & 0xE0);
                     //          =====Green=====    =======Blue======
                     lsbColor   = (color & 0x1C) << 3 | blue[color & 0x03];
                     _lastColor = color;
@@ -1347,8 +1354,7 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
                 if (len < 8) bits = len;
                 uint32_t xp = dx;
                 for (uint16_t i = 0; i < bits; i++) {
-                    uint8_t col =
-                        (ptr[(xp + dy * w) >> 3] << (xp & 0x7)) & 0x80;
+                    uint8_t col = (ptr[(xp + dy * w) >> 3] << (xp & 0x7)) & 0x80;
                     if (col) {
                         *linePtr++ = bitmap_fg >> 8;
                         *linePtr++ = (uint8_t)bitmap_fg;
@@ -1379,8 +1385,8 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             plot 8 or 1 bit image or sprite with a transparent
 *colour
 ***************************************************************************************/
-void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
-                         uint8_t *data, uint8_t transp, bool bpp8) {
+void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h, uint8_t *data, uint8_t transp, bool bpp8)
+{
     if ((x >= _width) || (y >= _height)) return;
 
     int32_t dx = 0;
@@ -1415,8 +1421,7 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
     if (bpp8) {
         data += dx + dy * w;
 
-        uint8_t blue[] = {0, 11, 21,
-                          31};  // blue 2 to 5 bit colour lookup table
+        uint8_t blue[] = {0, 11, 21, 31};  // blue 2 to 5 bit colour lookup table
 
         _lastColor = -1;  // Set to illegal value
 
@@ -1447,8 +1452,7 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
                     if (color != _lastColor) {
                         //          =====Green=====
                         //          ===============Red==============
-                        msbColor = (color & 0x1C) >> 2 | (color & 0xC0) >> 3 |
-                                   (color & 0xE0);
+                        msbColor = (color & 0x1C) >> 2 | (color & 0xC0) >> 3 | (color & 0xE0);
                         //          =====Green=====    =======Blue======
                         lsbColor   = (color & 0x1C) << 3 | blue[color & 0x03];
                         _lastColor = color;
@@ -1523,7 +1527,8 @@ void TFT_eSPI::pushImage(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             Used by 16 bit pushImage() to swap byte order in
 *colours
 ***************************************************************************************/
-void TFT_eSPI::setSwapBytes(bool swap) {
+void TFT_eSPI::setSwapBytes(bool swap)
+{
     _swapBytes = swap;
 }
 
@@ -1531,7 +1536,8 @@ void TFT_eSPI::setSwapBytes(bool swap) {
 ** Function name:           getSwapBytes
 ** Description:             Return the swap byte order for colours
 ***************************************************************************************/
-bool TFT_eSPI::getSwapBytes(void) {
+bool TFT_eSPI::getSwapBytes(void)
+{
     return _swapBytes;
 }
 
@@ -1542,8 +1548,8 @@ bool TFT_eSPI::getSwapBytes(void) {
 ***************************************************************************************/
 // If w and h are 1, then 1 pixel is read, *data array size must be 3 bytes per
 // pixel
-void TFT_eSPI::readRectRGB(int32_t x0, int32_t y0, int32_t w, int32_t h,
-                           uint8_t *data) {
+void TFT_eSPI::readRectRGB(int32_t x0, int32_t y0, int32_t w, int32_t h, uint8_t *data)
+{
 #if defined(ESP32_PARALLEL)
 
     // ESP32 parallel bus supported yet
@@ -1602,7 +1608,8 @@ void TFT_eSPI::readRectRGB(int32_t x0, int32_t y0, int32_t w, int32_t h,
 ** Description:             Draw a circle outline
 ***************************************************************************************/
 // Optimised midpoint circle algorithm
-void TFT_eSPI::drawCircle(int32_t x0, int32_t y0, int32_t r, uint32_t color) {
+void TFT_eSPI::drawCircle(int32_t x0, int32_t y0, int32_t r, uint32_t color)
+{
     int32_t x  = 0;
     int32_t dx = 1;
     int32_t dy = r + r;
@@ -1651,8 +1658,8 @@ void TFT_eSPI::drawCircle(int32_t x0, int32_t y0, int32_t r, uint32_t color) {
 ** Function name:           drawCircleHelper
 ** Description:             Support function for circle drawing
 ***************************************************************************************/
-void TFT_eSPI::drawCircleHelper(int32_t x0, int32_t y0, int32_t r,
-                                uint8_t cornername, uint32_t color) {
+void TFT_eSPI::drawCircleHelper(int32_t x0, int32_t y0, int32_t r, uint8_t cornername, uint32_t color)
+{
     int32_t f     = 1 - r;
     int32_t ddF_x = 1;
     int32_t ddF_y = -2 * r;
@@ -1692,7 +1699,8 @@ void TFT_eSPI::drawCircleHelper(int32_t x0, int32_t y0, int32_t r,
 ***************************************************************************************/
 // Optimised midpoint circle algorithm, changed to horizontal lines (faster in
 // sprites)
-void TFT_eSPI::fillCircle(int32_t x0, int32_t y0, int32_t r, uint32_t color) {
+void TFT_eSPI::fillCircle(int32_t x0, int32_t y0, int32_t r, uint32_t color)
+{
     int32_t x  = 0;
     int32_t dx = 1;
     int32_t dy = r + r;
@@ -1731,9 +1739,8 @@ void TFT_eSPI::fillCircle(int32_t x0, int32_t y0, int32_t r, uint32_t color) {
 ***************************************************************************************/
 // Used to support drawing roundrects, changed to horizontal lines (faster in
 // sprites)
-void TFT_eSPI::fillCircleHelper(int32_t x0, int32_t y0, int32_t r,
-                                uint8_t cornername, int32_t delta,
-                                uint32_t color) {
+void TFT_eSPI::fillCircleHelper(int32_t x0, int32_t y0, int32_t r, uint8_t cornername, int32_t delta, uint32_t color)
+{
     int32_t f     = 1 - r;
     int32_t ddF_x = 1;
     int32_t ddF_y = -r - r;
@@ -1766,8 +1773,8 @@ void TFT_eSPI::fillCircleHelper(int32_t x0, int32_t y0, int32_t r,
 ** Function name:           drawEllipse
 ** Description:             Draw a ellipse outline
 ***************************************************************************************/
-void TFT_eSPI::drawEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
-                           uint16_t color) {
+void TFT_eSPI::drawEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry, uint16_t color)
+{
     if (rx < 2) return;
     if (ry < 2) return;
     int32_t x, y;
@@ -1780,8 +1787,7 @@ void TFT_eSPI::drawEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
     spi_begin();
     inTransaction = true;
 
-    for (x = 0, y = ry, s = 2 * ry2 + rx2 * (1 - 2 * ry); ry2 * x <= rx2 * y;
-         x++) {
+    for (x = 0, y = ry, s = 2 * ry2 + rx2 * (1 - 2 * ry); ry2 * x <= rx2 * y; x++) {
         // These are ordered to minimise coordinate changes in x or y
         // drawPixel can then send fewer bounding box commands
         drawPixel(x0 + x, y0 + y, color);
@@ -1795,8 +1801,7 @@ void TFT_eSPI::drawEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
         s += ry2 * ((4 * x) + 6);
     }
 
-    for (x = rx, y = 0, s = 2 * rx2 + ry2 * (1 - 2 * rx); rx2 * y <= ry2 * x;
-         y++) {
+    for (x = rx, y = 0, s = 2 * rx2 + ry2 * (1 - 2 * rx); rx2 * y <= ry2 * x; y++) {
         // These are ordered to minimise coordinate changes in x or y
         // drawPixel can then send fewer bounding box commands
         drawPixel(x0 + x, y0 + y, color);
@@ -1818,8 +1823,8 @@ void TFT_eSPI::drawEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
 ** Function name:           fillEllipse
 ** Description:             draw a filled ellipse
 ***************************************************************************************/
-void TFT_eSPI::fillEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
-                           uint16_t color) {
+void TFT_eSPI::fillEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry, uint16_t color)
+{
     if (rx < 2) return;
     if (ry < 2) return;
     int32_t x, y;
@@ -1832,8 +1837,7 @@ void TFT_eSPI::fillEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
     spi_begin();
     inTransaction = true;
 
-    for (x = 0, y = ry, s = 2 * ry2 + rx2 * (1 - 2 * ry); ry2 * x <= rx2 * y;
-         x++) {
+    for (x = 0, y = ry, s = 2 * ry2 + rx2 * (1 - 2 * ry); ry2 * x <= rx2 * y; x++) {
         drawFastHLine(x0 - x, y0 - y, x + x + 1, color);
         drawFastHLine(x0 - x, y0 + y, x + x + 1, color);
 
@@ -1844,8 +1848,7 @@ void TFT_eSPI::fillEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
         s += ry2 * ((4 * x) + 6);
     }
 
-    for (x = rx, y = 0, s = 2 * rx2 + ry2 * (1 - 2 * rx); rx2 * y <= ry2 * x;
-         y++) {
+    for (x = rx, y = 0, s = 2 * rx2 + ry2 * (1 - 2 * rx); rx2 * y <= ry2 * x; y++) {
         drawFastHLine(x0 - x, y0 - y, x + x + 1, color);
         drawFastHLine(x0 - x, y0 + y, x + x + 1, color);
 
@@ -1864,7 +1867,8 @@ void TFT_eSPI::fillEllipse(int16_t x0, int16_t y0, int32_t rx, int32_t ry,
 ** Function name:           fillScreen
 ** Description:             Clear the screen to defined colour
 ***************************************************************************************/
-void TFT_eSPI::fillScreen(uint32_t color) {
+void TFT_eSPI::fillScreen(uint32_t color)
+{
     fillRect(0, 0, _width, _height, color);
 }
 
@@ -1873,8 +1877,8 @@ void TFT_eSPI::fillScreen(uint32_t color) {
 ** Description:             Draw a rectangle outline
 ***************************************************************************************/
 // Draw a rectangle
-void TFT_eSPI::drawRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                        uint32_t color) {
+void TFT_eSPI::drawRect(int32_t x, int32_t y, int32_t w, int32_t h, uint32_t color)
+{
     spi_begin();
     inTransaction = true;
 
@@ -1893,8 +1897,8 @@ void TFT_eSPI::drawRect(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             Draw a rounded corner rectangle outline
 ***************************************************************************************/
 // Draw a rounded rectangle
-void TFT_eSPI::drawRoundRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                             int32_t r, uint32_t color) {
+void TFT_eSPI::drawRoundRect(int32_t x, int32_t y, int32_t w, int32_t h, int32_t r, uint32_t color)
+{
     spi_begin();
     inTransaction = true;
 
@@ -1918,8 +1922,8 @@ void TFT_eSPI::drawRoundRect(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             Draw a rounded corner filled rectangle
 ***************************************************************************************/
 // Fill a rounded rectangle, changed to horizontal lines (faster in sprites)
-void TFT_eSPI::fillRoundRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                             int32_t r, uint32_t color) {
+void TFT_eSPI::fillRoundRect(int32_t x, int32_t y, int32_t w, int32_t h, int32_t r, uint32_t color)
+{
     spi_begin();
     inTransaction = true;
 
@@ -1939,8 +1943,8 @@ void TFT_eSPI::fillRoundRect(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             Draw a triangle outline using 3 arbitrary points
 ***************************************************************************************/
 // Draw a triangle
-void TFT_eSPI::drawTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
-                            int32_t x2, int32_t y2, uint32_t color) {
+void TFT_eSPI::drawTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color)
+{
     spi_begin();
     inTransaction = true;
 
@@ -1958,8 +1962,8 @@ void TFT_eSPI::drawTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
 ***************************************************************************************/
 // Fill a triangle - original Adafruit function works well and code footprint is
 // small
-void TFT_eSPI::fillTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
-                            int32_t x2, int32_t y2, uint32_t color) {
+void TFT_eSPI::fillTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color)
+{
     int32_t a, b, y, last;
 
     // Sort coordinates by Y order (y2 >= y1 >= y0)
@@ -1993,8 +1997,8 @@ void TFT_eSPI::fillTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
     spi_begin();
     inTransaction = true;
 
-    int32_t dx01 = x1 - x0, dy01 = y1 - y0, dx02 = x2 - x0, dy02 = y2 - y0,
-            dx12 = x2 - x1, dy12 = y2 - y1, sa = 0, sb = 0;
+    int32_t dx01 = x1 - x0, dy01 = y1 - y0, dx02 = x2 - x0, dy02 = y2 - y0, dx12 = x2 - x1, dy12 = y2 - y1, sa = 0,
+            sb = 0;
 
     // For upper part of triangle, find scanline crossings for segments
     // 0-1 and 0-2.  If y1=y2 (flat-bottomed triangle), the scanline y1
@@ -2039,9 +2043,9 @@ void TFT_eSPI::fillTriangle(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
 ** Function name:           drawBitmap
 ** Description:             Draw an image stored in an array on the TFT
 ***************************************************************************************/
-void TFT_eSPI::drawBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
-                          int16_t w, int16_t h, uint16_t color,
-                          uint16_t bgcolor) {
+void TFT_eSPI::drawBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color,
+                          uint16_t bgcolor)
+{
     spi_begin();
     inTransaction = true;
 
@@ -2049,8 +2053,7 @@ void TFT_eSPI::drawBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
 
     for (j = 0; j < h; j++) {
         for (i = 0; i < w; i++) {
-            if (pgm_read_byte(bitmap + j * byteWidth + i / 8) &
-                (128 >> (i & 7)))
+            if (pgm_read_byte(bitmap + j * byteWidth + i / 8) & (128 >> (i & 7)))
                 drawPixel(x + i, y + j, color);
             else
                 drawPixel(x + i, y + j, bgcolor);
@@ -2065,8 +2068,8 @@ void TFT_eSPI::drawBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
 ** Function name:           drawXBitmap
 ** Description:             Draw an image stored in an XBM array onto the TFT
 ***************************************************************************************/
-void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
-                           int16_t w, int16_t h, uint16_t color) {
+void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color)
+{
     spi_begin();
     inTransaction = true;
 
@@ -2074,8 +2077,7 @@ void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
 
     for (j = 0; j < h; j++) {
         for (i = 0; i < w; i++) {
-            if (pgm_read_byte(bitmap + j * byteWidth + i / 8) &
-                (1 << (i & 7))) {
+            if (pgm_read_byte(bitmap + j * byteWidth + i / 8) & (1 << (i & 7))) {
                 drawPixel(x + i, y + j, color);
             }
         }
@@ -2090,9 +2092,9 @@ void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
 ** Description:             Draw an XBM image with foreground and background
 *colors
 ***************************************************************************************/
-void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
-                           int16_t w, int16_t h, uint16_t color,
-                           uint16_t bgcolor) {
+void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color,
+                           uint16_t bgcolor)
+{
     spi_begin();
     inTransaction = true;
 
@@ -2115,7 +2117,8 @@ void TFT_eSPI::drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap,
 ** Function name:           setCursor
 ** Description:             Set the text cursor x,y position
 ***************************************************************************************/
-void TFT_eSPI::setCursor(int16_t x, int16_t y) {
+void TFT_eSPI::setCursor(int16_t x, int16_t y)
+{
     cursor_x = x;
     cursor_y = y;
 }
@@ -2124,7 +2127,8 @@ void TFT_eSPI::setCursor(int16_t x, int16_t y) {
 ** Function name:           setCursor
 ** Description:             Set the text cursor x,y position and font
 ***************************************************************************************/
-void TFT_eSPI::setCursor(int16_t x, int16_t y, uint8_t font) {
+void TFT_eSPI::setCursor(int16_t x, int16_t y, uint8_t font)
+{
     textfont = font;
     cursor_x = x;
     cursor_y = y;
@@ -2134,7 +2138,8 @@ void TFT_eSPI::setCursor(int16_t x, int16_t y, uint8_t font) {
 ** Function name:           getCursorX
 ** Description:             Get the text cursor x position
 ***************************************************************************************/
-int16_t TFT_eSPI::getCursorX(void) {
+int16_t TFT_eSPI::getCursorX(void)
+{
     return cursor_x;
 }
 
@@ -2142,7 +2147,8 @@ int16_t TFT_eSPI::getCursorX(void) {
 ** Function name:           getCursorY
 ** Description:             Get the text cursor y position
 ***************************************************************************************/
-int16_t TFT_eSPI::getCursorY(void) {
+int16_t TFT_eSPI::getCursorY(void)
+{
     return cursor_y;
 }
 
@@ -2150,10 +2156,11 @@ int16_t TFT_eSPI::getCursorY(void) {
 ** Function name:           setTextSize
 ** Description:             Set the text size multiplier
 ***************************************************************************************/
-void TFT_eSPI::setTextSize(uint8_t s) {
+void TFT_eSPI::setTextSize(uint8_t s)
+{
     if (s > 7)
-        s = 7;  // Limit the maximum size multiplier so byte variables can be
-                // used for rendering
+        s = 7;                   // Limit the maximum size multiplier so byte variables can be
+                                 // used for rendering
     textsize = (s > 0) ? s : 1;  // Don't allow font size 0
 }
 
@@ -2162,7 +2169,8 @@ void TFT_eSPI::setTextSize(uint8_t s) {
 ** Description:             Set the font foreground colour (background is
 *transparent)
 ***************************************************************************************/
-void TFT_eSPI::setTextColor(uint16_t c) {
+void TFT_eSPI::setTextColor(uint16_t c)
+{
     // For 'transparent' background, we'll set the bg
     // to the same as fg instead of using a flag
     textcolor = textbgcolor = c;
@@ -2172,7 +2180,8 @@ void TFT_eSPI::setTextColor(uint16_t c) {
 ** Function name:           setTextColor
 ** Description:             Set the font foreground and background colour
 ***************************************************************************************/
-void TFT_eSPI::setTextColor(uint16_t c, uint16_t b) {
+void TFT_eSPI::setTextColor(uint16_t c, uint16_t b)
+{
     textcolor   = c;
     textbgcolor = b;
 }
@@ -2181,7 +2190,8 @@ void TFT_eSPI::setTextColor(uint16_t c, uint16_t b) {
 ** Function name:           setPivot
 ** Description:             Set the pivot point on the TFT
 *************************************************************************************x*/
-void TFT_eSPI::setPivot(int16_t x, int16_t y) {
+void TFT_eSPI::setPivot(int16_t x, int16_t y)
+{
     _xpivot = x;
     _ypivot = y;
 }
@@ -2190,7 +2200,8 @@ void TFT_eSPI::setPivot(int16_t x, int16_t y) {
 ** Function name:           getPivotX
 ** Description:             Get the x pivot position
 ***************************************************************************************/
-int16_t TFT_eSPI::getPivotX(void) {
+int16_t TFT_eSPI::getPivotX(void)
+{
     return _xpivot;
 }
 
@@ -2198,7 +2209,8 @@ int16_t TFT_eSPI::getPivotX(void) {
 ** Function name:           getPivotY
 ** Description:             Get the y pivot position
 ***************************************************************************************/
-int16_t TFT_eSPI::getPivotY(void) {
+int16_t TFT_eSPI::getPivotY(void)
+{
     return _ypivot;
 }
 
@@ -2206,7 +2218,8 @@ int16_t TFT_eSPI::getPivotY(void) {
 ** Function name:           setBitmapColor
 ** Description:             Set the foreground foreground and background colour
 ***************************************************************************************/
-void TFT_eSPI::setBitmapColor(uint16_t c, uint16_t b) {
+void TFT_eSPI::setBitmapColor(uint16_t c, uint16_t b)
+{
     if (c == b) b = ~c;
     bitmap_fg = c;
     bitmap_bg = b;
@@ -2216,7 +2229,8 @@ void TFT_eSPI::setBitmapColor(uint16_t c, uint16_t b) {
 ** Function name:           setTextWrap
 ** Description:             Define if text should wrap at end of line
 ***************************************************************************************/
-void TFT_eSPI::setTextWrap(boolean wrapX, boolean wrapY) {
+void TFT_eSPI::setTextWrap(boolean wrapX, boolean wrapY)
+{
     textwrapX = wrapX;
     textwrapY = wrapY;
 }
@@ -2225,7 +2239,8 @@ void TFT_eSPI::setTextWrap(boolean wrapX, boolean wrapY) {
 ** Function name:           setTextDatum
 ** Description:             Set the text position reference datum
 ***************************************************************************************/
-void TFT_eSPI::setTextDatum(uint8_t d) {
+void TFT_eSPI::setTextDatum(uint8_t d)
+{
     textdatum = d;
 }
 
@@ -2234,7 +2249,8 @@ void TFT_eSPI::setTextDatum(uint8_t d) {
 ** Description:             Define padding width (aids erasing old text and
 *numbers)
 ***************************************************************************************/
-void TFT_eSPI::setTextPadding(uint16_t x_width) {
+void TFT_eSPI::setTextPadding(uint16_t x_width)
+{
     padX = x_width;
 }
 
@@ -2242,7 +2258,8 @@ void TFT_eSPI::setTextPadding(uint16_t x_width) {
 ** Function name:           getRotation
 ** Description:             Return the rotation value (as used by setRotation())
 ***************************************************************************************/
-uint8_t TFT_eSPI::getRotation(void) {
+uint8_t TFT_eSPI::getRotation(void)
+{
     return rotation;
 }
 
@@ -2251,7 +2268,8 @@ uint8_t TFT_eSPI::getRotation(void) {
 ** Description:             Return the text datum value (as used by
 *setTextDatum())
 ***************************************************************************************/
-uint8_t TFT_eSPI::getTextDatum(void) {
+uint8_t TFT_eSPI::getTextDatum(void)
+{
     return textdatum;
 }
 
@@ -2261,7 +2279,8 @@ uint8_t TFT_eSPI::getTextDatum(void) {
 *rotation)
 ***************************************************************************************/
 // Return the size of the display (per current rotation)
-int16_t TFT_eSPI::width(void) {
+int16_t TFT_eSPI::width(void)
+{
     return _width;
 }
 
@@ -2270,7 +2289,8 @@ int16_t TFT_eSPI::width(void) {
 ** Description:             Return the pixel height of display (per current
 *rotation)
 ***************************************************************************************/
-int16_t TFT_eSPI::height(void) {
+int16_t TFT_eSPI::height(void)
+{
     return _height;
 }
 
@@ -2279,25 +2299,29 @@ int16_t TFT_eSPI::height(void) {
 ** Description:             Return the width in pixels of a string in a given
 *font
 ***************************************************************************************/
-int16_t TFT_eSPI::textWidth(const String &string) {
+int16_t TFT_eSPI::textWidth(const String &string)
+{
     int16_t len = string.length() + 2;
     char buffer[len];
     string.toCharArray(buffer, len);
     return textWidth(buffer, textfont);
 }
 
-int16_t TFT_eSPI::textWidth(const String &string, uint8_t font) {
+int16_t TFT_eSPI::textWidth(const String &string, uint8_t font)
+{
     int16_t len = string.length() + 2;
     char buffer[len];
     string.toCharArray(buffer, len);
     return textWidth(buffer, font);
 }
 
-int16_t TFT_eSPI::textWidth(const char *string) {
+int16_t TFT_eSPI::textWidth(const char *string)
+{
     return textWidth(string, textfont);
 }
 
-int16_t TFT_eSPI::textWidth(const char *string, uint8_t font) {
+int16_t TFT_eSPI::textWidth(const char *string, uint8_t font)
+{
     int32_t str_width = 0;
     uint16_t uniCode  = 0;
 
@@ -2312,8 +2336,7 @@ int16_t TFT_eSPI::textWidth(const char *string, uint8_t font) {
                     uint16_t gNum = 0;
                     bool found    = getUnicodeIndex(uniCode, &gNum);
                     if (found) {
-                        if (str_width == 0 && gdX[gNum] < 0)
-                            str_width -= gdX[gNum];
+                        if (str_width == 0 && gdX[gNum] < 0) str_width -= gdX[gNum];
                         if (*string || isDigits)
                             str_width += gxAdvance[gNum];
                         else
@@ -2329,18 +2352,14 @@ int16_t TFT_eSPI::textWidth(const char *string, uint8_t font) {
 #endif
 
     if (font > 1 && font < 9) {
-        char *widthtable = (char *)pgm_read_dword(&(fontdata[font].widthtbl)) -
-                           32;  // subtract the 32 outside the loop
+        char *widthtable = (char *)pgm_read_dword(&(fontdata[font].widthtbl)) - 32;  // subtract the 32 outside the loop
 
         while (*string) {
             uniCode = *(string++);
             if (uniCode > 31 && uniCode < 128)
-                str_width += pgm_read_byte(
-                    widthtable +
-                    uniCode);  // Normally we need to subtract 32 from uniCode
+                str_width += pgm_read_byte(widthtable + uniCode);  // Normally we need to subtract 32 from uniCode
             else
-                str_width += pgm_read_byte(
-                    widthtable + 32);  // Set illegal character = space width
+                str_width += pgm_read_byte(widthtable + 32);  // Set illegal character = space width
         }
     } else {
 #ifdef LOAD_GFXFF
@@ -2348,20 +2367,16 @@ int16_t TFT_eSPI::textWidth(const char *string, uint8_t font) {
         {
             while (*string) {
                 uniCode = decodeUTF8(*string++);
-                if ((uniCode >= pgm_read_word(&gfxFont->first)) &&
-                    (uniCode <= pgm_read_word(&gfxFont->last))) {
+                if ((uniCode >= pgm_read_word(&gfxFont->first)) && (uniCode <= pgm_read_word(&gfxFont->last))) {
                     uniCode -= pgm_read_word(&gfxFont->first);
-                    GFXglyph *glyph = &(
-                        ((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[uniCode]);
+                    GFXglyph *glyph = &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[uniCode]);
                     // If this is not the  last character or is a digit then use
                     // xAdvance
-                    if (*string || isDigits)
-                        str_width += pgm_read_byte(&glyph->xAdvance);
+                    if (*string || isDigits) str_width += pgm_read_byte(&glyph->xAdvance);
                     // Else use the offset plus width since this can be bigger
                     // than xAdvance
                     else
-                        str_width += ((int8_t)pgm_read_byte(&glyph->xOffset) +
-                                      pgm_read_byte(&glyph->width));
+                        str_width += ((int8_t)pgm_read_byte(&glyph->xOffset) + pgm_read_byte(&glyph->width));
                 }
             }
         } else
@@ -2383,7 +2398,8 @@ int16_t TFT_eSPI::textWidth(const char *string, uint8_t font) {
 ***************************************************************************************/
 // Returns a value showing which fonts are loaded (bit N set =  Font N loaded)
 
-uint16_t TFT_eSPI::fontsLoaded(void) {
+uint16_t TFT_eSPI::fontsLoaded(void)
+{
     return fontsloaded;
 }
 
@@ -2392,7 +2408,8 @@ uint16_t TFT_eSPI::fontsLoaded(void) {
 ** Description:             return the height of a font (yAdvance for free
 *fonts)
 ***************************************************************************************/
-int16_t TFT_eSPI::fontHeight(int16_t font) {
+int16_t TFT_eSPI::fontHeight(int16_t font)
+{
 #ifdef SMOOTH_FONT
     if (fontLoaded) return gFont.yAdvance;
 #endif
@@ -2408,7 +2425,8 @@ int16_t TFT_eSPI::fontHeight(int16_t font) {
     return pgm_read_byte(&fontdata[font].height) * textsize;
 }
 
-int16_t TFT_eSPI::fontHeight(void) {
+int16_t TFT_eSPI::fontHeight(void)
+{
     return fontHeight(textfont);
 }
 
@@ -2416,8 +2434,8 @@ int16_t TFT_eSPI::fontHeight(void) {
 ** Function name:           drawChar
 ** Description:             draw a single character in the Adafruit GLCD font
 ***************************************************************************************/
-void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
-                        uint32_t bg, uint8_t size) {
+void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color, uint32_t bg, uint8_t size)
+{
     if ((x >= _width) ||             // Clip right
         (y >= _height) ||            // Clip bottom
         ((x + 6 * size - 1) < 0) ||  // Clip left
@@ -2441,8 +2459,7 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
 
             setWindow(x, y, x + 5, y + 8);
 
-            for (int8_t i = 0; i < 5; i++)
-                column[i] = pgm_read_byte(font + (c * 5) + i);
+            for (int8_t i = 0; i < 5; i++) column[i] = pgm_read_byte(font + (c * 5) + i);
             column[5] = 0;
 
 #if defined(ESP8266) && !defined(ILI9488_DRIVER)
@@ -2504,11 +2521,9 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
                 } else {  // big size
                     for (int8_t j = 0; j < 8; j++) {
                         if (line & 0x1)
-                            fillRect(x + (i * size), y + (j * size), size, size,
-                                     color);
+                            fillRect(x + (i * size), y + (j * size), size, size, color);
                         else if (fillbg)
-                            fillRect(x + i * size, y + j * size, size, size,
-                                     bg);
+                            fillRect(x + i * size, y + j * size, size, size, bg);
                         line >>= 1;
                     }
                 }
@@ -2526,23 +2541,19 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
 
 #ifdef LOAD_GFXFF
         // Filter out bad characters not present in font
-        if ((c >= pgm_read_word(&gfxFont->first)) &&
-            (c <= pgm_read_word(&gfxFont->last))) {
+        if ((c >= pgm_read_word(&gfxFont->first)) && (c <= pgm_read_word(&gfxFont->last))) {
             spi_begin();
             inTransaction = true;
             //>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
             c -= pgm_read_word(&gfxFont->first);
-            GFXglyph *glyph =
-                &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c]);
+            GFXglyph *glyph = &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c]);
             uint8_t *bitmap = (uint8_t *)pgm_read_dword(&gfxFont->bitmap);
 
             uint32_t bo = pgm_read_word(&glyph->bitmapOffset);
-            uint8_t w   = pgm_read_byte(&glyph->width),
-                    h   = pgm_read_byte(&glyph->height);
+            uint8_t w = pgm_read_byte(&glyph->width), h = pgm_read_byte(&glyph->height);
             // xa = pgm_read_byte(&glyph->xAdvance);
-            int8_t xo = pgm_read_byte(&glyph->xOffset),
-                   yo = pgm_read_byte(&glyph->yOffset);
+            int8_t xo = pgm_read_byte(&glyph->xOffset), yo = pgm_read_byte(&glyph->yOffset);
             uint8_t xx, yy, bits = 0, bit = 0;
             int16_t xo16 = 0, yo16 = 0;
 
@@ -2593,12 +2604,9 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
                         if (hpc) {
 #ifndef FIXED_SIZE
                             if (size == 1)
-                                drawFastHLine(x + xo + xx - hpc, y + yo + yy,
-                                              hpc, color);
+                                drawFastHLine(x + xo + xx - hpc, y + yo + yy, hpc, color);
                             else
-                                fillRect(x + (xo16 + xx - hpc) * size,
-                                         y + (yo16 + yy) * size, size * hpc,
-                                         size, color);
+                                fillRect(x + (xo16 + xx - hpc) * size, y + (yo16 + yy) * size, size * hpc, size, color);
 #else
                             drawFastHLine(x + xx - hpc, y + yy, hpc, color);
 #endif
@@ -2611,12 +2619,9 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
                 if (hpc) {
 #ifndef FIXED_SIZE
                     if (size == 1)
-                        drawFastHLine(x + xo + xx - hpc, y + yo + yy, hpc,
-                                      color);
+                        drawFastHLine(x + xo + xx - hpc, y + yo + yy, hpc, color);
                     else
-                        fillRect(x + (xo16 + xx - hpc) * size,
-                                 y + (yo16 + yy) * size, size * hpc, size,
-                                 color);
+                        fillRect(x + (xo16 + xx - hpc) * size, y + (yo16 + yy) * size, size * hpc, size, color);
 #else
                     drawFastHLine(x + xx - hpc, y + yy, hpc, color);
 #endif
@@ -2635,12 +2640,9 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
                     else {
                         if (hpc) {
                             if (size == 1)
-                                drawFastHLine(x + xo + xx - hpc, y + yo + yy,
-                                              hpc, color);
+                                drawFastHLine(x + xo + xx - hpc, y + yo + yy, hpc, color);
                             else
-                                fillRect(x + (xo16 + xx - hpc) * size,
-                                         y + (yo16 + yy) * size, size * hpc,
-                                         size, color);
+                                fillRect(x + (xo16 + xx - hpc) * size, y + (yo16 + yy) * size, size * hpc, size, color);
                             hpc = 0;
                         }
                     }
@@ -2649,12 +2651,9 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
                 // Draw pixels for this line as we are about to increment yy
                 if (hpc) {
                     if (size == 1)
-                        drawFastHLine(x + xo + xx - hpc, y + yo + yy, hpc,
-                                      color);
+                        drawFastHLine(x + xo + xx - hpc, y + yo + yy, hpc, color);
                     else
-                        fillRect(x + (xo16 + xx - hpc) * size,
-                                 y + (yo16 + yy) * size, size * hpc, size,
-                                 color);
+                        fillRect(x + (xo16 + xx - hpc) * size, y + (yo16 + yy) * size, size * hpc, size, color);
                     hpc = 0;
                 }
             }
@@ -2670,8 +2669,7 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
                     if (size == 1) {
                         drawPixel(x + xo + xx, y + yo + yy, color);
                     } else {
-                        fillRect(x + (xo16 + xx) * size, y + (yo16 + yy) * size,
-                                 size, size, color);
+                        fillRect(x + (xo16 + xx) * size, y + (yo16 + yy) * size, size, size, color);
                     }
                 }
                 bits <<= 1;
@@ -2695,7 +2693,8 @@ void TFT_eSPI::drawChar(int32_t x, int32_t y, uint16_t c, uint32_t color,
 ** Description:             define an area to receive a stream of pixels
 ***************************************************************************************/
 // Chip select is high at the end of this function
-void TFT_eSPI::setAddrWindow(int32_t x0, int32_t y0, int32_t w, int32_t h) {
+void TFT_eSPI::setAddrWindow(int32_t x0, int32_t y0, int32_t w, int32_t h)
+{
     spi_begin();
 
     setWindow(x0, y0, x0 + w - 1, y0 + h - 1);
@@ -2709,9 +2708,9 @@ void TFT_eSPI::setAddrWindow(int32_t x0, int32_t y0, int32_t w, int32_t h) {
 ***************************************************************************************/
 // Chip select stays low, call spi_begin first. Use setAddrWindow() from
 // sketches
-#if defined(ESP8266) && !defined(RPI_WRITE_STROBE) && \
-    !defined(RPI_ILI9486_DRIVER)
-void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
+#if defined(ESP8266) && !defined(RPI_WRITE_STROBE) && !defined(RPI_ILI9486_DRIVER)
+void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye)
+{
     // spi_begin(); // Must be called before setWimdow
 
 #ifdef CGRAM_OFFSET
@@ -2739,8 +2738,7 @@ void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
 
     SPI1U1 = (31 << SPILMOSI) | (31 << SPILMISO);
     // Load the two coords as a 32 bit value and shift in one go
-    SPI1W0 = (xs >> 8) | (uint16_t)(xs << 8) |
-             ((uint8_t)(xe >> 8) << 16 | (xe << 24));
+    SPI1W0 = (xs >> 8) | (uint16_t)(xs << 8) | ((uint8_t)(xe >> 8) << 16 | (xe << 24));
     SPI1CMD |= SPIBUSY;
     while (SPI1CMD & SPIBUSY) {
     }
@@ -2759,8 +2757,7 @@ void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
 
     SPI1U1 = (31 << SPILMOSI) | (31 << SPILMISO);
     // Load the two coords as a 32 bit value and shift in one go
-    SPI1W0 = (ys >> 8) | (uint16_t)(ys << 8) |
-             ((uint8_t)(ye >> 8) << 16 | (ye << 24));
+    SPI1W0 = (ys >> 8) | (uint16_t)(ys << 8) | ((uint8_t)(ye >> 8) << 16 | (ye << 24));
     SPI1CMD |= SPIBUSY;
     while (SPI1CMD & SPIBUSY) {
     }
@@ -2781,10 +2778,10 @@ void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
 }
 
 #elif defined(ESP8266) && !defined(RPI_WRITE_STROBE) && \
-    defined(                                            \
-        RPI_ILI9486_DRIVER)  // This is for the RPi display that needs 16 bits
+    defined(RPI_ILI9486_DRIVER)  // This is for the RPi display that needs 16 bits
 
-void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
+void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye)
+{
     // spi_begin(); // Must be called before setWimdow
 
     addr_col = 0xFFFF;
@@ -2803,8 +2800,7 @@ void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
     DC_D;
 
     uint8_t xb[] = {
-        0, (uint8_t)(xs >> 8), 0, (uint8_t)(xs >> 0),
-        0, (uint8_t)(xe >> 8), 0, (uint8_t)(xe >> 0),
+        0, (uint8_t)(xs >> 8), 0, (uint8_t)(xs >> 0), 0, (uint8_t)(xe >> 8), 0, (uint8_t)(xe >> 0),
     };
     spi.writePattern(&xb[0], 8, 1);
 
@@ -2821,8 +2817,7 @@ void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
     DC_D;
 
     uint8_t yb[] = {
-        0, (uint8_t)(ys >> 8), 0, (uint8_t)(ys >> 0),
-        0, (uint8_t)(ye >> 8), 0, (uint8_t)(ye >> 0),
+        0, (uint8_t)(ys >> 8), 0, (uint8_t)(ys >> 0), 0, (uint8_t)(ye >> 8), 0, (uint8_t)(ye >> 0),
     };
     spi.writePattern(&yb[0], 8, 1);
 
@@ -2846,10 +2841,9 @@ void TFT_eSPI::setWindow(int32_t xs, int32_t ys, int32_t xe, int32_t ye) {
 
 #else
 
-#if defined(ESP8266) && \
-    defined(            \
-        RPI_ILI9486_DRIVER)  // This is for the RPi display that needs 16 bits
-void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
+#if defined(ESP8266) && defined(RPI_ILI9486_DRIVER)  // This is for the RPi display that needs 16 bits
+void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
+{
     // spi_begin(); // Must be called before setWimdow
 
     SPI1U1 = (CMD_BITS << SPILMOSI) | (CMD_BITS << SPILMISO);
@@ -2933,7 +2927,8 @@ void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
 
 #else  // This is for the ESP32
 
-void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
+void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1)
+{
     // spi_begin(); // Must be called before setWimdow
 
     addr_col = 0xFFFF;
@@ -2954,8 +2949,7 @@ void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
 
 #if defined(RPI_ILI9486_DRIVER)
     uint8_t xb[] = {
-        0, (uint8_t)(x0 >> 8), 0, (uint8_t)(x0 >> 0),
-        0, (uint8_t)(x1 >> 8), 0, (uint8_t)(x1 >> 0),
+        0, (uint8_t)(x0 >> 8), 0, (uint8_t)(x0 >> 0), 0, (uint8_t)(x1 >> 8), 0, (uint8_t)(x1 >> 0),
     };
     spi.writePattern(&xb[0], 8, 1);
 #else
@@ -2971,8 +2965,7 @@ void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
 
 #if defined(RPI_ILI9486_DRIVER)
     uint8_t yb[] = {
-        0, (uint8_t)(y0 >> 8), 0, (uint8_t)(y0 >> 0),
-        0, (uint8_t)(y1 >> 8), 0, (uint8_t)(y1 >> 0),
+        0, (uint8_t)(y0 >> 8), 0, (uint8_t)(y0 >> 0), 0, (uint8_t)(y1 >> 8), 0, (uint8_t)(y1 >> 0),
     };
     spi.writePattern(&yb[0], 8, 1);
 #else
@@ -2997,7 +2990,8 @@ void TFT_eSPI::setWindow(int32_t x0, int32_t y0, int32_t x1, int32_t y1) {
 ***************************************************************************************/
 // Chip select stays low
 #if defined(ESP8266) && !defined(RPI_WRITE_STROBE)
-void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h) {
+void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h)
+{
     int32_t xe = xs + w - 1;
     int32_t ye = ys + h - 1;
 
@@ -3025,8 +3019,7 @@ void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h) {
 
     SPI1U1 = (31 << SPILMOSI) | (31 << SPILMISO);
     // Load the two coords as a 32 bit value and shift in one go
-    SPI1W0 = (xs >> 8) | (uint16_t)(xs << 8) |
-             ((uint8_t)(xe >> 8) << 16 | (xe << 24));
+    SPI1W0 = (xs >> 8) | (uint16_t)(xs << 8) | ((uint8_t)(xe >> 8) << 16 | (xe << 24));
     SPI1CMD |= SPIBUSY;
     while (SPI1CMD & SPIBUSY) {
     }
@@ -3045,8 +3038,7 @@ void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h) {
 
     SPI1U1 = (31 << SPILMOSI) | (31 << SPILMISO);
     // Load the two coords as a 32 bit value and shift in one go
-    SPI1W0 = (ys >> 8) | (uint16_t)(ys << 8) |
-             ((uint8_t)(ye >> 8) << 16 | (ye << 24));
+    SPI1W0 = (ys >> 8) | (uint16_t)(ys << 8) | ((uint8_t)(ye >> 8) << 16 | (ye << 24));
     SPI1CMD |= SPIBUSY;
     while (SPI1CMD & SPIBUSY) {
     }
@@ -3065,7 +3057,8 @@ void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h) {
 
 #else  // ESP32
 
-void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h) {
+void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h)
+{
     int32_t xe = xs + w - 1;
     int32_t ye = ys + h - 1;
 
@@ -3111,7 +3104,8 @@ void TFT_eSPI::readAddrWindow(int32_t xs, int32_t ys, int32_t w, int32_t h) {
 ** Description:             push a single pixel at an arbitrary position
 ***************************************************************************************/
 #if defined(ESP8266) && !defined(RPI_WRITE_STROBE)
-void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
+void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color)
+{
     // Range checking
     if ((x < 0) || (y < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3208,11 +3202,10 @@ void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
 
 #else
 
-#if defined(ESP8266) && \
-    defined(            \
-        RPI_ILI9486_DRIVER)  // This is for the RPi display that needs 16 bits
+#if defined(ESP8266) && defined(RPI_ILI9486_DRIVER)  // This is for the RPi display that needs 16 bits
 
-void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
+void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color)
+{
     // Range checking
     if ((x < 0) || (y < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3304,7 +3297,8 @@ void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
 
 #else  // ESP32
 
-void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
+void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color)
+{
     // Range checking
     if ((x < 0) || (y < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3325,8 +3319,7 @@ void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
 
 #if defined(RPI_ILI9486_DRIVER)
         uint8_t xb[] = {
-            0, (uint8_t)(x >> 8), 0, (uint8_t)(x >> 0),
-            0, (uint8_t)(x >> 8), 0, (uint8_t)(x >> 0),
+            0, (uint8_t)(x >> 8), 0, (uint8_t)(x >> 0), 0, (uint8_t)(x >> 8), 0, (uint8_t)(x >> 0),
         };
         spi.writePattern(&xb[0], 8, 1);
 #else
@@ -3346,8 +3339,7 @@ void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
 
 #if defined(RPI_ILI9486_DRIVER)
         uint8_t yb[] = {
-            0, (uint8_t)(y >> 8), 0, (uint8_t)(y >> 0),
-            0, (uint8_t)(y >> 8), 0, (uint8_t)(y >> 0),
+            0, (uint8_t)(y >> 8), 0, (uint8_t)(y >> 0), 0, (uint8_t)(y >> 8), 0, (uint8_t)(y >> 0),
         };
         spi.writePattern(&yb[0], 8, 1);
 #else
@@ -3374,7 +3366,8 @@ void TFT_eSPI::drawPixel(int32_t x, int32_t y, uint32_t color) {
 ** Function name:           pushColor
 ** Description:             push a single pixel
 ***************************************************************************************/
-void TFT_eSPI::pushColor(uint16_t color) {
+void TFT_eSPI::pushColor(uint16_t color)
+{
     spi_begin();
 
     tft_Write_16(color);
@@ -3386,7 +3379,8 @@ void TFT_eSPI::pushColor(uint16_t color) {
 ** Function name:           pushColor
 ** Description:             push a single colour to "len" pixels
 ***************************************************************************************/
-void TFT_eSPI::pushColor(uint16_t color, uint32_t len) {
+void TFT_eSPI::pushColor(uint16_t color, uint32_t len)
+{
     spi_begin();
 
 #ifdef RPI_WRITE_STROBE
@@ -3415,7 +3409,8 @@ void TFT_eSPI::pushColor(uint16_t color, uint32_t len) {
 ** Description:             begin transaction with CS low, MUST later call
 *endWrite
 ***************************************************************************************/
-void TFT_eSPI::startWrite(void) {
+void TFT_eSPI::startWrite(void)
+{
     spi_begin();
     inTransaction = true;
 }
@@ -3424,7 +3419,8 @@ void TFT_eSPI::startWrite(void) {
 ** Function name:           endWrite
 ** Description:             end transaction with CS high
 ***************************************************************************************/
-void TFT_eSPI::endWrite(void) {
+void TFT_eSPI::endWrite(void)
+{
     inTransaction = false;
     spi_end();
 }
@@ -3434,7 +3430,8 @@ void TFT_eSPI::endWrite(void) {
 *after)
 ** Description:             raw write of "len" pixels avoiding transaction check
 ***************************************************************************************/
-void TFT_eSPI::writeColor(uint16_t color, uint32_t len) {
+void TFT_eSPI::writeColor(uint16_t color, uint32_t len)
+{
 #ifdef RPI_WRITE_STROBE
     uint8_t colorBin[] = {(uint8_t)(color >> 8), (uint8_t)color};
     if (len) spi.writePattern(&colorBin[0], 2, 1);
@@ -3460,7 +3457,8 @@ void TFT_eSPI::writeColor(uint16_t color, uint32_t len) {
 ***************************************************************************************/
 // Assumed that setAddrWindow() has previously been called
 
-void TFT_eSPI::pushColors(uint8_t *data, uint32_t len) {
+void TFT_eSPI::pushColors(uint8_t *data, uint32_t len)
+{
     spi_begin();
 
 #if defined(RPI_WRITE_STROBE)
@@ -3504,7 +3502,8 @@ void TFT_eSPI::pushColors(uint8_t *data, uint32_t len) {
 ** Function name:           pushColors
 ** Description:             push an array of pixels, for image drawing
 ***************************************************************************************/
-void TFT_eSPI::pushColors(uint16_t *data, uint32_t len, bool swap) {
+void TFT_eSPI::pushColors(uint16_t *data, uint32_t len, bool swap)
+{
     spi_begin();
 
 #if defined(ESP32) || defined(ILI9488_DRIVER)
@@ -3602,12 +3601,11 @@ void TFT_eSPI::pushColors(uint16_t *data, uint32_t len, bool swap) {
 // Bresenham's algorithm - thx wikipedia - speed enhanced by Bodmer to use
 // an efficient FastH/V Line draw routine for line segments of 2 pixels or more
 
-#if defined(RPI_ILI9486_DRIVER) || defined(ESP32) ||        \
-    defined(RPI_WRITE_STROBE) || defined(HX8357D_DRIVER) || \
+#if defined(RPI_ILI9486_DRIVER) || defined(ESP32) || defined(RPI_WRITE_STROBE) || defined(HX8357D_DRIVER) || \
     defined(ILI9488_DRIVER)
 
-void TFT_eSPI::drawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
-                        uint32_t color) {
+void TFT_eSPI::drawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint32_t color)
+{
     spi_begin();
     inTransaction = true;
     boolean steep = abs(y1 - y0) > abs(x1 - x0);
@@ -3669,8 +3667,8 @@ void TFT_eSPI::drawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
 #else
 
 // This is a weeny bit faster
-void TFT_eSPI::drawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
-                        uint32_t color) {
+void TFT_eSPI::drawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint32_t color)
+{
     boolean steep = abs(y1 - y0) > abs(x1 - x0);
 
     if (steep) {
@@ -3783,7 +3781,8 @@ void TFT_eSPI::drawLine(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
 ** Description:             draw a vertical line
 ***************************************************************************************/
 #if defined(ESP8266) && !defined(RPI_WRITE_STROBE)
-void TFT_eSPI::drawFastVLine(int32_t x, int32_t y, int32_t h, uint32_t color) {
+void TFT_eSPI::drawFastVLine(int32_t x, int32_t y, int32_t h, uint32_t color)
+{
     // Clipping
     if ((x < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3807,7 +3806,8 @@ void TFT_eSPI::drawFastVLine(int32_t x, int32_t y, int32_t h, uint32_t color) {
 
 #else
 
-void TFT_eSPI::drawFastVLine(int32_t x, int32_t y, int32_t h, uint32_t color) {
+void TFT_eSPI::drawFastVLine(int32_t x, int32_t y, int32_t h, uint32_t color)
+{
     // Clipping
     if ((x < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3857,7 +3857,8 @@ void TFT_eSPI::drawFastVLine(int32_t x, int32_t y, int32_t h, uint32_t color) {
 ** Description:             draw a horizontal line
 ***************************************************************************************/
 #if defined(ESP8266) && !defined(RPI_WRITE_STROBE)
-void TFT_eSPI::drawFastHLine(int32_t x, int32_t y, int32_t w, uint32_t color) {
+void TFT_eSPI::drawFastHLine(int32_t x, int32_t y, int32_t w, uint32_t color)
+{
     // Clipping
     if ((y < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3881,7 +3882,8 @@ void TFT_eSPI::drawFastHLine(int32_t x, int32_t y, int32_t w, uint32_t color) {
 
 #else
 
-void TFT_eSPI::drawFastHLine(int32_t x, int32_t y, int32_t w, uint32_t color) {
+void TFT_eSPI::drawFastHLine(int32_t x, int32_t y, int32_t w, uint32_t color)
+{
     // Clipping
     if ((y < 0) || (x >= _width) || (y >= _height)) return;
 
@@ -3931,8 +3933,8 @@ void TFT_eSPI::drawFastHLine(int32_t x, int32_t y, int32_t w, uint32_t color) {
 ** Description:             draw a filled rectangle
 ***************************************************************************************/
 #if defined(ESP8266) && !defined(RPI_WRITE_STROBE)
-void TFT_eSPI::fillRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                        uint32_t color) {
+void TFT_eSPI::fillRect(int32_t x, int32_t y, int32_t w, int32_t h, uint32_t color)
+{
     // Clipping
     if ((x >= _width) || (y >= _height)) return;
 
@@ -3961,8 +3963,8 @@ void TFT_eSPI::fillRect(int32_t x, int32_t y, int32_t w, int32_t h,
 
 #else
 
-void TFT_eSPI::fillRect(int32_t x, int32_t y, int32_t w, int32_t h,
-                        uint32_t color) {
+void TFT_eSPI::fillRect(int32_t x, int32_t y, int32_t w, int32_t h, uint32_t color)
+{
     // Clipping
     if ((x >= _width) || (y >= _height)) return;
 
@@ -4025,7 +4027,8 @@ void TFT_eSPI::fillRect(int32_t x, int32_t y, int32_t w, int32_t h,
 ** Description:             convert three 8 bit RGB levels to a 16 bit colour
 *value
 ***************************************************************************************/
-uint16_t TFT_eSPI::color565(uint8_t r, uint8_t g, uint8_t b) {
+uint16_t TFT_eSPI::color565(uint8_t r, uint8_t g, uint8_t b)
+{
     return ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3);
 }
 
@@ -4034,7 +4037,8 @@ uint16_t TFT_eSPI::color565(uint8_t r, uint8_t g, uint8_t b) {
 ** Description:             convert 16 bit colour to an 8 bit 332 RGB colour
 *value
 ***************************************************************************************/
-uint8_t TFT_eSPI::color16to8(uint16_t c) {
+uint8_t TFT_eSPI::color16to8(uint16_t c)
+{
     return ((c & 0xE000) >> 8) | ((c & 0x0700) >> 6) | ((c & 0x0018) >> 3);
 }
 
@@ -4042,7 +4046,8 @@ uint8_t TFT_eSPI::color16to8(uint16_t c) {
 ** Function name:           color8to16
 ** Description:             convert 8 bit colour to a 16 bit 565 colour value
 ***************************************************************************************/
-uint16_t TFT_eSPI::color8to16(uint8_t color) {
+uint16_t TFT_eSPI::color8to16(uint8_t color)
+{
     uint8_t blue[]   = {0, 11, 21, 31};  // blue 2 to 5 bit colour lookup table
     uint16_t color16 = 0;
 
@@ -4059,7 +4064,8 @@ uint16_t TFT_eSPI::color8to16(uint8_t color) {
 ** Description:             invert the display colours i = 1 invert, i = 0
 *normal
 ***************************************************************************************/
-void TFT_eSPI::invertDisplay(boolean i) {
+void TFT_eSPI::invertDisplay(boolean i)
+{
     spi_begin();
     // Send the command twice as otherwise it does not always work!
     writecommand(i ? TFT_INVON : TFT_INVOFF);
@@ -4071,7 +4077,8 @@ void TFT_eSPI::invertDisplay(boolean i) {
 ** Function name:           setAttribute
 ** Description:             Sets a control parameter of an attribute
 **************************************************************************/
-void TFT_eSPI::setAttribute(uint8_t attr_id, uint8_t param) {
+void TFT_eSPI::setAttribute(uint8_t attr_id, uint8_t param)
+{
     switch (attr_id) {
         break;
         case 1:
@@ -4090,7 +4097,8 @@ void TFT_eSPI::setAttribute(uint8_t attr_id, uint8_t param) {
 ** Function name:           getAttribute
 ** Description:             Get value of an attribute (control parameter)
 **************************************************************************/
-uint8_t TFT_eSPI::getAttribute(uint8_t attr_id) {
+uint8_t TFT_eSPI::getAttribute(uint8_t attr_id)
+{
     switch (attr_id) {
         case 1:  // ON/OFF control of full CP437 character set
             return _cp437;
@@ -4112,7 +4120,8 @@ uint8_t TFT_eSPI::getAttribute(uint8_t attr_id) {
 *ASCII
 *************************************************************************************x*/
 #define DECODE_UTF8  // Test only, comment out to stop decoding
-uint16_t TFT_eSPI::decodeUTF8(uint8_t c) {
+uint16_t TFT_eSPI::decodeUTF8(uint8_t c)
+{
 #ifdef DECODE_UTF8
     // 7 bit Unicode Code Point
     if ((c & 0x80) == 0x00) {
@@ -4160,8 +4169,8 @@ uint16_t TFT_eSPI::decodeUTF8(uint8_t c) {
 ** Description:             Line buffer UTF-8 decoder with fall-back to extended
 *ASCII
 *************************************************************************************x*/
-uint16_t TFT_eSPI::decodeUTF8(uint8_t *buf, uint16_t *index,
-                              uint16_t remaining) {
+uint16_t TFT_eSPI::decodeUTF8(uint8_t *buf, uint16_t *index, uint16_t remaining)
+{
     byte c = buf[(*index)++];
     // Serial.print("Byte from string = 0x"); Serial.println(c, HEX);
 
@@ -4170,8 +4179,7 @@ uint16_t TFT_eSPI::decodeUTF8(uint8_t *buf, uint16_t *index,
     if ((c & 0x80) == 0x00) return c;
 
     // 11 bit Unicode
-    if (((c & 0xE0) == 0xC0) && (remaining > 1))
-        return ((c & 0x1F) << 6) | (buf[(*index)++] & 0x3F);
+    if (((c & 0xE0) == 0xC0) && (remaining > 1)) return ((c & 0x1F) << 6) | (buf[(*index)++] & 0x3F);
 
     // 16 bit Unicode
     if (((c & 0xF0) == 0xE0) && (remaining > 2)) {
@@ -4190,7 +4198,8 @@ uint16_t TFT_eSPI::decodeUTF8(uint8_t *buf, uint16_t *index,
 ** Function name:           write
 ** Description:             draw characters piped through serial stream
 ***************************************************************************************/
-size_t TFT_eSPI::write(uint8_t utf8) {
+size_t TFT_eSPI::write(uint8_t utf8)
+{
     if (utf8 == '\r') return 1;
 
     uint16_t uniCode = utf8;
@@ -4248,10 +4257,9 @@ size_t TFT_eSPI::write(uint8_t utf8) {
             width  = pgm_read_byte(widtbl_f16 + uniCode - 32);
             height = chr_hgt_f16;
             // Font 2 is rendered in whole byte widths so we must allow for this
-            width =
-                (width + 6) / 8;  // Width in whole bytes for font 2, should be
-                                  // + 7 but must allow for font width change
-            width = width * 8;    // Width converted back to pixels
+            width = (width + 6) / 8;  // Width in whole bytes for font 2, should be
+                                      // + 7 but must allow for font width change
+            width = width * 8;        // Width converted back to pixels
         }
 #ifdef LOAD_RLE
         else
@@ -4264,9 +4272,7 @@ size_t TFT_eSPI::write(uint8_t utf8) {
                 if (uniCode > 127) return 1;
                 // Uses the fontinfo struct array to avoid lots of 'if' or
                 // 'switch' statements
-                width = pgm_read_byte(
-                    (uint8_t *)pgm_read_dword(&(fontdata[textfont].widthtbl)) +
-                    uniCode - 32);
+                width  = pgm_read_byte((uint8_t *)pgm_read_dword(&(fontdata[textfont].widthtbl)) + uniCode - 32);
                 height = pgm_read_byte(&fontdata[textfont].height);
             }
         }
@@ -4301,29 +4307,24 @@ size_t TFT_eSPI::write(uint8_t utf8) {
     else {
         if (utf8 == '\n') {
             cursor_x = 0;
-            cursor_y +=
-                (int16_t)textsize * (uint8_t)pgm_read_byte(&gfxFont->yAdvance);
+            cursor_y += (int16_t)textsize * (uint8_t)pgm_read_byte(&gfxFont->yAdvance);
         } else {
             if (uniCode > pgm_read_word(&gfxFont->last)) return 1;
             if (uniCode < pgm_read_word(&gfxFont->first)) return 1;
 
-            uint16_t c2 = uniCode - pgm_read_word(&gfxFont->first);
-            GFXglyph *glyph =
-                &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c2]);
-            uint8_t w = pgm_read_byte(&glyph->width),
-                    h = pgm_read_byte(&glyph->height);
+            uint16_t c2     = uniCode - pgm_read_word(&gfxFont->first);
+            GFXglyph *glyph = &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c2]);
+            uint8_t w = pgm_read_byte(&glyph->width), h = pgm_read_byte(&glyph->height);
             if ((w > 0) && (h > 0)) {  // Is there an associated bitmap?
                 int16_t xo = (int8_t)pgm_read_byte(&glyph->xOffset);
                 if (textwrapX && ((cursor_x + textsize * (xo + w)) > _width)) {
                     // Drawing character would go off right edge; wrap to new
                     // line
                     cursor_x = 0;
-                    cursor_y += (int16_t)textsize *
-                                (uint8_t)pgm_read_byte(&gfxFont->yAdvance);
+                    cursor_y += (int16_t)textsize * (uint8_t)pgm_read_byte(&gfxFont->yAdvance);
                 }
                 if (textwrapY && (cursor_y >= (int32_t)_height)) cursor_y = 0;
-                drawChar(cursor_x, cursor_y, uniCode, textcolor, textbgcolor,
-                         textsize);
+                drawChar(cursor_x, cursor_y, uniCode, textcolor, textbgcolor, textsize);
             }
             cursor_x += pgm_read_byte(&glyph->xAdvance) * (int16_t)textsize;
         }
@@ -4339,13 +4340,14 @@ size_t TFT_eSPI::write(uint8_t utf8) {
 ** Description:             draw a Unicode glyph onto the screen
 ***************************************************************************************/
 // Any UTF-8 decoding must be done before calling drawChar()
-int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y) {
+int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y)
+{
     return drawChar(uniCode, x, y, textfont);
 }
 
 // Any UTF-8 decoding must be done before calling drawChar()
-int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
-                           uint8_t font) {
+int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y, uint8_t font)
+{
     if (!uniCode) return 0;
 
     if (font == 1) {
@@ -4369,11 +4371,9 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
             return 0;
 #endif
         } else {
-            if ((uniCode >= pgm_read_word(&gfxFont->first)) &&
-                (uniCode <= pgm_read_word(&gfxFont->last))) {
-                uint16_t c2 = uniCode - pgm_read_word(&gfxFont->first);
-                GFXglyph *glyph =
-                    &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c2]);
+            if ((uniCode >= pgm_read_word(&gfxFont->first)) && (uniCode <= pgm_read_word(&gfxFont->last))) {
+                uint16_t c2     = uniCode - pgm_read_word(&gfxFont->first);
+                GFXglyph *glyph = &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c2]);
                 return pgm_read_byte(&glyph->xAdvance) * textsize;
             } else {
                 return 0;
@@ -4382,8 +4382,7 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
 #endif
     }
 
-    if ((font > 1) && (font < 9) && ((uniCode < 32) || (uniCode > 127)))
-        return 0;
+    if ((font > 1) && (font < 9) && ((uniCode < 32) || (uniCode > 127))) return 0;
 
     int32_t width          = 0;
     int32_t height         = 0;
@@ -4404,13 +4403,9 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
 #ifdef LOAD_RLE
     {
         if ((font > 2) && (font < 9)) {
-            flash_address =
-                pgm_read_dword(pgm_read_dword(&(fontdata[font].chartbl)) +
-                               uniCode * sizeof(void *));
-            width = pgm_read_byte(
-                (uint8_t *)pgm_read_dword(&(fontdata[font].widthtbl)) +
-                uniCode);
-            height = pgm_read_byte(&fontdata[font].height);
+            flash_address = pgm_read_dword(pgm_read_dword(&(fontdata[font].chartbl)) + uniCode * sizeof(void *));
+            width         = pgm_read_byte((uint8_t *)pgm_read_dword(&(fontdata[font].widthtbl)) + uniCode);
+            height        = pgm_read_byte(&fontdata[font].height);
         }
     }
 #endif
@@ -4422,8 +4417,7 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
 
 #ifdef LOAD_FONT2  // chop out code if we do not need it
     if (font == 2) {
-        w = w +
-            6;  // Should be + 7 but we need to compensate for width increment
+        w = w + 6;  // Should be + 7 but we need to compensate for width increment
         w = w / 8;
         if (x + width * textsize >= (int16_t)_width) return width * textsize;
 
@@ -4432,8 +4426,7 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
             inTransaction = true;
 
             for (int32_t i = 0; i < height; i++) {
-                if (textcolor != textbgcolor)
-                    fillRect(x, pY, width * textsize, textsize, textbgcolor);
+                if (textcolor != textbgcolor) fillRect(x, pY, width * textsize, textsize, textbgcolor);
 
                 for (int32_t k = 0; k < w; k++) {
                     line = pgm_read_byte((uint8_t *)flash_address + w * i + k);
@@ -4450,29 +4443,14 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
                             if (line & 0x01) drawPixel(pX + 7, pY, textcolor);
                         } else {
                             pX = x + k * 8 * textsize;
-                            if (line & 0x80)
-                                fillRect(pX, pY, textsize, textsize, textcolor);
-                            if (line & 0x40)
-                                fillRect(pX + textsize, pY, textsize, textsize,
-                                         textcolor);
-                            if (line & 0x20)
-                                fillRect(pX + 2 * textsize, pY, textsize,
-                                         textsize, textcolor);
-                            if (line & 0x10)
-                                fillRect(pX + 3 * textsize, pY, textsize,
-                                         textsize, textcolor);
-                            if (line & 0x08)
-                                fillRect(pX + 4 * textsize, pY, textsize,
-                                         textsize, textcolor);
-                            if (line & 0x04)
-                                fillRect(pX + 5 * textsize, pY, textsize,
-                                         textsize, textcolor);
-                            if (line & 0x02)
-                                fillRect(pX + 6 * textsize, pY, textsize,
-                                         textsize, textcolor);
-                            if (line & 0x01)
-                                fillRect(pX + 7 * textsize, pY, textsize,
-                                         textsize, textcolor);
+                            if (line & 0x80) fillRect(pX, pY, textsize, textsize, textcolor);
+                            if (line & 0x40) fillRect(pX + textsize, pY, textsize, textsize, textcolor);
+                            if (line & 0x20) fillRect(pX + 2 * textsize, pY, textsize, textsize, textcolor);
+                            if (line & 0x10) fillRect(pX + 3 * textsize, pY, textsize, textsize, textcolor);
+                            if (line & 0x08) fillRect(pX + 4 * textsize, pY, textsize, textsize, textcolor);
+                            if (line & 0x04) fillRect(pX + 5 * textsize, pY, textsize, textsize, textcolor);
+                            if (line & 0x02) fillRect(pX + 6 * textsize, pY, textsize, textsize, textcolor);
+                            if (line & 0x01) fillRect(pX + 7 * textsize, pY, textsize, textsize, textcolor);
                         }
                     }
                 }
@@ -4522,14 +4500,11 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
 
         w *= height;  // Now w is total number of pixels in the character
         if ((textsize != 1) || (textcolor == textbgcolor)) {
-            if (textcolor != textbgcolor)
-                fillRect(x, pY, width * textsize, textsize * height,
-                         textbgcolor);
-            int32_t px = 0, py = pY;  // To hold character block start and end
-                                      // column and row values
-            int32_t pc = 0;           // Pixel count
-            uint8_t np =
-                textsize * textsize;  // Number of pixels in a drawn pixel
+            if (textcolor != textbgcolor) fillRect(x, pY, width * textsize, textsize * height, textbgcolor);
+            int32_t px = 0, py = pY;           // To hold character block start and end
+                                               // column and row values
+            int32_t pc = 0;                    // Pixel count
+            uint8_t np = textsize * textsize;  // Number of pixels in a drawn pixel
 
             uint8_t tnp = 0;             // Temporary copy of np for while loop
             uint8_t ts  = textsize - 1;  // Temporary copy of textsize
@@ -4543,22 +4518,17 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
                     line &= 0x7F;
                     line++;
                     if (ts) {
-                        px = x +
-                             textsize *
-                                 (pc %
-                                  width);  // Keep these px and py calculations
-                                           // outside the loop as they are slow
+                        px = x + textsize * (pc % width);  // Keep these px and py calculations
+                                                           // outside the loop as they are slow
                         py = y + textsize * (pc / width);
                     } else {
-                        px = x +
-                             pc % width;  // Keep these px and py calculations
-                                          // outside the loop as they are slow
+                        px = x + pc % width;  // Keep these px and py calculations
+                                              // outside the loop as they are slow
                         py = y + pc / width;
                     }
-                    while (
-                        line--) {  // In this case the while(line--) is faster
-                        pc++;  // This is faster than putting pc+=line before
-                               // while()?
+                    while (line--) {  // In this case the while(line--) is faster
+                        pc++;         // This is faster than putting pc+=line before
+                                      // while()?
                         setWindow(px, py, px + ts, py + ts);
 
                         if (ts) {
@@ -4588,17 +4558,14 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
             setWindow(x, y, x + width - 1, y + height - 1);
 
 #ifdef RPI_WRITE_STROBE
-            uint8_t textcolorBin[]   = {(uint8_t)(textcolor >> 8),
-                                      (uint8_t)textcolor};
-            uint8_t textbgcolorBin[] = {(uint8_t)(textbgcolor >> 8),
-                                        (uint8_t)textbgcolor};
+            uint8_t textcolorBin[]   = {(uint8_t)(textcolor >> 8), (uint8_t)textcolor};
+            uint8_t textbgcolorBin[] = {(uint8_t)(textbgcolor >> 8), (uint8_t)textbgcolor};
 #endif
 
             // Maximum font size is equivalent to 180x180 pixels in area
             while (w > 0) {
-                line = pgm_read_byte(
-                    (uint8_t *)flash_address++);  // 8 bytes smaller when
-                                                  // incrementing here
+                line = pgm_read_byte((uint8_t *)flash_address++);  // 8 bytes smaller when
+                                                                   // incrementing here
                 if (line & 0x80) {
                     line &= 0x7F;
                     line++;
@@ -4654,15 +4621,16 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y,
 ** Description :            draw string with padding if it is defined
 ***************************************************************************************/
 // Without font number, uses font set by setTextFont()
-int16_t TFT_eSPI::drawString(const String &string, int32_t poX, int32_t poY) {
+int16_t TFT_eSPI::drawString(const String &string, int32_t poX, int32_t poY)
+{
     int16_t len = string.length() + 2;
     char buffer[len];
     string.toCharArray(buffer, len);
     return drawString(buffer, poX, poY, textfont);
 }
 // With font number
-int16_t TFT_eSPI::drawString(const String &string, int32_t poX, int32_t poY,
-                             uint8_t font) {
+int16_t TFT_eSPI::drawString(const String &string, int32_t poX, int32_t poY, uint8_t font)
+{
     int16_t len = string.length() + 2;
     char buffer[len];
     string.toCharArray(buffer, len);
@@ -4670,17 +4638,17 @@ int16_t TFT_eSPI::drawString(const String &string, int32_t poX, int32_t poY,
 }
 
 // Without font number, uses font set by setTextFont()
-int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY) {
+int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY)
+{
     return drawString(string, poX, poY, textfont);
 }
 
 // With font number. Note: font number is over-ridden if a smooth font is loaded
-int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
-                             uint8_t font) {
+int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY, uint8_t font)
+{
     int16_t sumX    = 0;
     uint8_t padding = 1, baseline = 0;
-    uint16_t cwidth = textWidth(
-        string, font);  // Find the pixel width of the string in the font
+    uint16_t cwidth  = textWidth(string, font);  // Find the pixel width of the string in the font
     uint16_t cheight = 8 * textsize;
 
 #ifdef LOAD_GFXFF
@@ -4698,8 +4666,7 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
 
         // We need to make an adjustment for the bottom of the string (eg 'y'
         // character)
-        if ((textdatum == BL_DATUM) || (textdatum == BC_DATUM) ||
-            (textdatum == BR_DATUM)) {
+        if ((textdatum == BL_DATUM) || (textdatum == BC_DATUM) || (textdatum == BR_DATUM)) {
             cheight += glyph_bb * textsize;
         }
     }
@@ -4788,15 +4755,12 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
         uint16_t len = strlen(string);
         uint16_t n   = 0;
 
-        while (n < len && c2 == 0)
-            c2 = decodeUTF8((uint8_t *)string, &n, len - n);
+        while (n < len && c2 == 0) c2 = decodeUTF8((uint8_t *)string, &n, len - n);
 
-        if ((c2 >= pgm_read_word(&gfxFont->first)) &&
-            (c2 <= pgm_read_word(&gfxFont->last))) {
+        if ((c2 >= pgm_read_word(&gfxFont->first)) && (c2 <= pgm_read_word(&gfxFont->last))) {
             c2 -= pgm_read_word(&gfxFont->first);
-            GFXglyph *glyph =
-                &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c2]);
-            xo = pgm_read_byte(&glyph->xOffset) * textsize;
+            GFXglyph *glyph = &(((GFXglyph *)pgm_read_dword(&gfxFont->glyph))[c2]);
+            xo              = pgm_read_byte(&glyph->xOffset) * textsize;
             // Adjust for negative xOffset
             if (xo > 0)
                 xo = 0;
@@ -4806,8 +4770,7 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
             // cheight +=2;
             // fillRect(poX+xo-1, poY - 1 - glyph_ab * textsize, cwidth+2,
             // cheight, textbgcolor);
-            fillRect(poX + xo, poY - glyph_ab * textsize, cwidth, cheight,
-                     textbgcolor);
+            fillRect(poX + xo, poY - glyph_ab * textsize, cwidth, cheight, textbgcolor);
         }
         padding -= 100;
     }
@@ -4818,8 +4781,7 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
 
 #ifdef SMOOTH_FONT
     if (fontLoaded) {
-        if (textcolor != textbgcolor)
-            fillRect(poX, poY, cwidth, cheight, textbgcolor);
+        if (textcolor != textbgcolor) fillRect(poX, poY, cwidth, cheight, textbgcolor);
         // drawLine(poX - 5, poY, poX + 5, poY, TFT_GREEN);
         // drawLine(poX, poY - 5, poX, poY + 5, TFT_GREEN);
         // fontFile = SPIFFS.open( _gFontFilename, "r");
@@ -4845,7 +4807,7 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv DEBUG
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
     // Switch on debugging for the padding areas
-    //#define PADDING_DEBUG
+    // #define PADDING_DEBUG
 
 #ifndef PADDING_DEBUG
     //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ DEBUG
@@ -4865,17 +4827,14 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
                 fillRect(padXc, poY, padX - cwidth, cheight, textbgcolor);
                 break;
             case 2:
-                fillRect(padXc, poY, (padX - cwidth) >> 1, cheight,
-                         textbgcolor);
+                fillRect(padXc, poY, (padX - cwidth) >> 1, cheight, textbgcolor);
                 padXc = (padX - cwidth) >> 1;
                 if (padXc > poX) padXc = poX;
-                fillRect(poX - padXc, poY, (padX - cwidth) >> 1, cheight,
-                         textbgcolor);
+                fillRect(poX - padXc, poY, (padX - cwidth) >> 1, cheight, textbgcolor);
                 break;
             case 3:
                 if (padXc > padX) padXc = padX;
-                fillRect(poX + cwidth - padXc, poY, padXc - cwidth, cheight,
-                         textbgcolor);
+                fillRect(poX + cwidth - padXc, poY, padXc - cwidth, cheight, textbgcolor);
                 break;
         }
     }
@@ -4901,13 +4860,11 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
                 drawRect(padXc, poY, (padX - sumX) >> 1, cheight, TFT_WHITE);
                 padXc = (padX - sumX) >> 1;
                 if (padXc > poX) padXc = poX;
-                drawRect(poX - padXc, poY, (padX - sumX) >> 1, cheight,
-                         TFT_WHITE);
+                drawRect(poX - padXc, poY, (padX - sumX) >> 1, cheight, TFT_WHITE);
                 break;
             case 3:
                 if (padXc > padX) padXc = padX;
-                drawRect(poX + sumX - padXc, poY, padXc - sumX, cheight,
-                         TFT_WHITE);
+                drawRect(poX + sumX - padXc, poY, padXc - sumX, cheight, TFT_WHITE);
                 break;
         }
     }
@@ -4922,16 +4879,16 @@ int16_t TFT_eSPI::drawString(const char *string, int32_t poX, int32_t poY,
 ** Function name:           drawCentreString (deprecated, use setTextDatum())
 ** Descriptions:            draw string centred on dX
 ***************************************************************************************/
-int16_t TFT_eSPI::drawCentreString(const String &string, int32_t dX,
-                                   int32_t poY, uint8_t font) {
+int16_t TFT_eSPI::drawCentreString(const String &string, int32_t dX, int32_t poY, uint8_t font)
+{
     int16_t len = string.length() + 2;
     char buffer[len];
     string.toCharArray(buffer, len);
     return drawCentreString(buffer, dX, poY, font);
 }
 
-int16_t TFT_eSPI::drawCentreString(const char *string, int32_t dX, int32_t poY,
-                                   uint8_t font) {
+int16_t TFT_eSPI::drawCentreString(const char *string, int32_t dX, int32_t poY, uint8_t font)
+{
     uint8_t tempdatum = textdatum;
     int32_t sumX      = 0;
     textdatum         = TC_DATUM;
@@ -4944,16 +4901,16 @@ int16_t TFT_eSPI::drawCentreString(const char *string, int32_t dX, int32_t poY,
 ** Function name:           drawRightString (deprecated, use setTextDatum())
 ** Descriptions:            draw string right justified to dX
 ***************************************************************************************/
-int16_t TFT_eSPI::drawRightString(const String &string, int32_t dX, int32_t poY,
-                                  uint8_t font) {
+int16_t TFT_eSPI::drawRightString(const String &string, int32_t dX, int32_t poY, uint8_t font)
+{
     int16_t len = string.length() + 2;
     char buffer[len];
     string.toCharArray(buffer, len);
     return drawRightString(buffer, dX, poY, font);
 }
 
-int16_t TFT_eSPI::drawRightString(const char *string, int32_t dX, int32_t poY,
-                                  uint8_t font) {
+int16_t TFT_eSPI::drawRightString(const char *string, int32_t dX, int32_t poY, uint8_t font)
+{
     uint8_t tempdatum = textdatum;
     int16_t sumX      = 0;
     textdatum         = TR_DATUM;
@@ -4966,15 +4923,16 @@ int16_t TFT_eSPI::drawRightString(const char *string, int32_t dX, int32_t poY,
 ** Function name:           drawNumber
 ** Description:             draw a long integer
 ***************************************************************************************/
-int16_t TFT_eSPI::drawNumber(long long_num, int32_t poX, int32_t poY) {
+int16_t TFT_eSPI::drawNumber(long long_num, int32_t poX, int32_t poY)
+{
     isDigits = true;  // Eliminate jiggle in monospaced fonts
     char str[12];
     ltoa(long_num, str, 10);
     return drawString(str, poX, poY, textfont);
 }
 
-int16_t TFT_eSPI::drawNumber(long long_num, int32_t poX, int32_t poY,
-                             uint8_t font) {
+int16_t TFT_eSPI::drawNumber(long long_num, int32_t poX, int32_t poY, uint8_t font)
+{
     isDigits = true;  // Eliminate jiggle in monospaced fonts
     char str[12];
     ltoa(long_num, str, 10);
@@ -4988,13 +4946,13 @@ int16_t TFT_eSPI::drawNumber(long long_num, int32_t poX, int32_t poY,
 // Assemble and print a string, this permits alignment relative to a datum
 // looks complicated but much more compact and actually faster than using print
 // class
-int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX,
-                            int32_t poY) {
+int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX, int32_t poY)
+{
     return drawFloat(floatNumber, dp, poX, poY, textfont);
 }
 
-int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX,
-                            int32_t poY, uint8_t font) {
+int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX, int32_t poY, uint8_t font)
+{
     isDigits = true;
     char str[14];          // Array to contain decimal string
     uint8_t ptr    = 0;    // Initialise pointer for array
@@ -5008,10 +4966,10 @@ int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX,
 
     if (floatNumber < -rounding)  // add sign, avoid adding - sign to 0.0!
     {
-        str[ptr++] = '-';  // Negative number
-        str[ptr]   = 0;    // Put a null in the array as a precaution
-        digits = 0;  // Set digits to 0 to compensate so pointer value can be
-                     // used later
+        str[ptr++] = '-';            // Negative number
+        str[ptr]   = 0;              // Put a null in the array as a precaution
+        digits     = 0;              // Set digits to 0 to compensate so pointer value can be
+                                     // used later
         floatNumber = -floatNumber;  // Make positive
     }
 
@@ -5035,10 +4993,9 @@ int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX,
     while ((uint8_t)str[ptr] != 0) ptr++;  // Move the pointer along
     digits += ptr;                         // Count the digits
 
-    str[ptr++] = '.';  // Add decimal point
-    str[ptr]   = '0';  // Add a dummy zero
-    str[ptr + 1] =
-        0;  // Add a null but don't increment pointer so it can be overwritten
+    str[ptr++]   = '.';  // Add decimal point
+    str[ptr]     = '0';  // Add a dummy zero
+    str[ptr + 1] = 0;    // Add a null but don't increment pointer so it can be overwritten
 
     // Get the decimal portion
     floatNumber = floatNumber - temp;
@@ -5046,9 +5003,7 @@ int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX,
     // Get decimal digits one by one and put in array
     // Limit digit count so we don't get a false sense of resolution
     uint8_t i = 0;
-    while ((i < dp) &&
-           (digits <
-            9))  // while (i < dp) for no limit but array size must be increased
+    while ((i < dp) && (digits < 9))  // while (i < dp) for no limit but array size must be increased
     {
         i++;
         floatNumber *= 10;   // for the next decimal
@@ -5070,14 +5025,14 @@ int16_t TFT_eSPI::drawFloat(float floatNumber, uint8_t dp, int32_t poX,
 
 #ifdef LOAD_GFXFF
 
-void TFT_eSPI::setFreeFont(const GFXfont *f) {
+void TFT_eSPI::setFreeFont(const GFXfont *f)
+{
     textfont = 1;
     gfxFont  = (GFXfont *)f;
 
-    glyph_ab = 0;
-    glyph_bb = 0;
-    uint16_t numChars =
-        pgm_read_word(&gfxFont->last) - pgm_read_word(&gfxFont->first);
+    glyph_ab          = 0;
+    glyph_bb          = 0;
+    uint16_t numChars = pgm_read_word(&gfxFont->last) - pgm_read_word(&gfxFont->first);
 
     // Find the biggest above and below baseline offsets
     for (uint8_t c = 0; c < numChars; c++) {
@@ -5093,7 +5048,8 @@ void TFT_eSPI::setFreeFont(const GFXfont *f) {
 ** Function name:           setTextFont
 ** Description:             Set the font for the print stream
 ***************************************************************************************/
-void TFT_eSPI::setTextFont(uint8_t f) {
+void TFT_eSPI::setTextFont(uint8_t f)
+{
     textfont = (f > 0) ? f : 1;  // Don't allow font 0
     gfxFont  = NULL;
 }
@@ -5106,7 +5062,8 @@ void TFT_eSPI::setTextFont(uint8_t f) {
 ***************************************************************************************/
 
 // Alternative to setTextFont() so we don't need two different named functions
-void TFT_eSPI::setFreeFont(uint8_t font) {
+void TFT_eSPI::setFreeFont(uint8_t font)
+{
     setTextFont(font);
 }
 
@@ -5114,7 +5071,8 @@ void TFT_eSPI::setFreeFont(uint8_t font) {
 ** Function name:           setTextFont
 ** Description:             Set the font for the print stream
 ***************************************************************************************/
-void TFT_eSPI::setTextFont(uint8_t f) {
+void TFT_eSPI::setTextFont(uint8_t f)
+{
     textfont = (f > 0) ? f : 1;  // Don't allow font 0
 }
 
@@ -5131,7 +5089,8 @@ void TFT_eSPI::setTextFont(uint8_t f) {
 //       Adafruit_GFX   19.62%              14.31%           7.94%
 //
 #if defined(ESP8266) && !defined(ILI9488_DRIVER)
-void writeBlock(uint16_t color, uint32_t repeat) {
+void writeBlock(uint16_t color, uint32_t repeat)
+{
     uint16_t color16 = (color >> 8) | (color << 8);
     uint32_t color32 = color16 | color16 << 16;
 
@@ -5184,7 +5143,8 @@ void writeBlock(uint16_t color, uint32_t repeat) {
 #elif defined(ILI9488_DRIVER)
 
 #ifdef ESP8266
-void writeBlock(uint16_t color, uint32_t repeat) {
+void writeBlock(uint16_t color, uint32_t repeat)
+{
     // Split out the colours
     uint8_t r = (color & 0xF800) >> 8;
     uint8_t g = (color & 0x07E0) >> 3;
@@ -5240,7 +5200,8 @@ void writeBlock(uint16_t color, uint32_t repeat) {
 }
 #else  // Now the code for ESP32 and ILI9488
 
-void writeBlock(uint16_t color, uint32_t repeat) {
+void writeBlock(uint16_t color, uint32_t repeat)
+{
     // Split out the colours
     uint32_t r = (color & 0xF800) >> 8;
     uint32_t g = (color & 0x07E0) << 5;
@@ -5251,12 +5212,10 @@ void writeBlock(uint16_t color, uint32_t repeat) {
     uint32_t r2 = r1 >> 8 | b << 8;
 
     if (repeat > 19) {
-        SET_PERI_REG_BITS(SPI_MOSI_DLEN_REG(SPI_PORT), SPI_USR_MOSI_DBITLEN,
-                          479, SPI_USR_MOSI_DBITLEN_S);
+        SET_PERI_REG_BITS(SPI_MOSI_DLEN_REG(SPI_PORT), SPI_USR_MOSI_DBITLEN, 479, SPI_USR_MOSI_DBITLEN_S);
 
         while (repeat > 19) {
-            while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR)
-                ;
+            while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR);
             WRITE_PERI_REG(SPI_W0_REG(SPI_PORT), r0);
             WRITE_PERI_REG(SPI_W1_REG(SPI_PORT), r1);
             WRITE_PERI_REG(SPI_W2_REG(SPI_PORT), r2);
@@ -5275,13 +5234,11 @@ void writeBlock(uint16_t color, uint32_t repeat) {
             SET_PERI_REG_MASK(SPI_CMD_REG(SPI_PORT), SPI_USR);
             repeat -= 20;
         }
-        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR)
-            ;
+        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR);
     }
 
     if (repeat) {
-        SET_PERI_REG_BITS(SPI_MOSI_DLEN_REG(SPI_PORT), SPI_USR_MOSI_DBITLEN,
-                          (repeat * 24) - 1, SPI_USR_MOSI_DBITLEN_S);
+        SET_PERI_REG_BITS(SPI_MOSI_DLEN_REG(SPI_PORT), SPI_USR_MOSI_DBITLEN, (repeat * 24) - 1, SPI_USR_MOSI_DBITLEN_S);
         WRITE_PERI_REG(SPI_W0_REG(SPI_PORT), r0);
         WRITE_PERI_REG(SPI_W1_REG(SPI_PORT), r1);
         WRITE_PERI_REG(SPI_W2_REG(SPI_PORT), r2);
@@ -5301,23 +5258,22 @@ void writeBlock(uint16_t color, uint32_t repeat) {
         }
 
         SET_PERI_REG_MASK(SPI_CMD_REG(SPI_PORT), SPI_USR);
-        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR)
-            ;
+        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR);
     }
 }
 #endif
 
 #else  // Low level register based ESP32 code for 16 bit colour SPI TFTs
 
-void writeBlock(uint16_t color, uint32_t repeat) {
+void writeBlock(uint16_t color, uint32_t repeat)
+{
     uint32_t color32 = COL_32(color, color);
 
     if (repeat > 31)  // Revert legacy toggle buffer change
     {
         WRITE_PERI_REG(SPI_MOSI_DLEN_REG(SPI_PORT), 511);
         while (repeat > 31) {
-            while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR)
-                ;
+            while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR);
             WRITE_PERI_REG(SPI_W0_REG(SPI_PORT), color32);
             WRITE_PERI_REG(SPI_W1_REG(SPI_PORT), color32);
             WRITE_PERI_REG(SPI_W2_REG(SPI_PORT), color32);
@@ -5337,18 +5293,15 @@ void writeBlock(uint16_t color, uint32_t repeat) {
             SET_PERI_REG_MASK(SPI_CMD_REG(SPI_PORT), SPI_USR);
             repeat -= 32;
         }
-        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR)
-            ;
+        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR);
     }
 
     if (repeat) {
         // Revert toggle buffer change
         WRITE_PERI_REG(SPI_MOSI_DLEN_REG(SPI_PORT), (repeat << 4) - 1);
-        for (uint32_t i = 0; i <= (repeat >> 1); i++)
-            WRITE_PERI_REG((SPI_W0_REG(SPI_PORT) + (i << 2)), color32);
+        for (uint32_t i = 0; i <= (repeat >> 1); i++) WRITE_PERI_REG((SPI_W0_REG(SPI_PORT) + (i << 2)), color32);
         SET_PERI_REG_MASK(SPI_CMD_REG(SPI_PORT), SPI_USR);
-        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR)
-            ;
+        while (READ_PERI_REG(SPI_CMD_REG(SPI_PORT)) & SPI_USR);
     }
 }
 #endif
@@ -5358,13 +5311,14 @@ void writeBlock(uint16_t color, uint32_t repeat) {
 ** Description:             Get the setup details for diagnostic and sketch
 *access
 ***************************************************************************************/
-void TFT_eSPI::getSetup(setup_t &tft_settings) {
+void TFT_eSPI::getSetup(setup_t &tft_settings)
+{
     // tft_settings.version is set in header file
 
 #if defined(ESP8266)
     tft_settings.esp = 8266;
 #elif defined(ESP32)
-    tft_settings.esp          = 32;
+    tft_settings.esp = 32;
 #else
     tft_settings.esp = -1;
 #endif
@@ -5372,7 +5326,7 @@ void TFT_eSPI::getSetup(setup_t &tft_settings) {
 #if defined(SUPPORT_TRANSACTIONS)
     tft_settings.trans = true;
 #else
-    tft_settings.trans        = false;
+    tft_settings.trans = false;
 #endif
 
 #if defined(ESP32_PARALLEL)
@@ -5382,14 +5336,14 @@ void TFT_eSPI::getSetup(setup_t &tft_settings) {
     tft_settings.serial       = true;
     tft_settings.tft_spi_freq = SPI_FREQUENCY / 100000;
 #ifdef SPI_READ_FREQUENCY
-    tft_settings.tft_rd_freq  = SPI_READ_FREQUENCY / 100000;
+    tft_settings.tft_rd_freq = SPI_READ_FREQUENCY / 100000;
 #endif
 #endif
 
 #if defined(TFT_SPI_OVERLAP)
     tft_settings.overlap = true;
 #else
-    tft_settings.overlap      = false;
+    tft_settings.overlap = false;
 #endif
 
     tft_settings.tft_driver = TFT_DRIVER;
@@ -5406,14 +5360,14 @@ void TFT_eSPI::getSetup(setup_t &tft_settings) {
     tft_settings.r3_x_offset = 0;
     tft_settings.r3_y_offset = 0;
 #else
-    tft_settings.r0_x_offset  = 0;
-    tft_settings.r0_y_offset  = 0;
-    tft_settings.r1_x_offset  = 0;
-    tft_settings.r1_y_offset  = 0;
-    tft_settings.r2_x_offset  = 0;
-    tft_settings.r2_y_offset  = 0;
-    tft_settings.r3_x_offset  = 0;
-    tft_settings.r3_y_offset  = 0;
+    tft_settings.r0_x_offset = 0;
+    tft_settings.r0_y_offset = 0;
+    tft_settings.r1_x_offset = 0;
+    tft_settings.r1_y_offset = 0;
+    tft_settings.r2_x_offset = 0;
+    tft_settings.r2_y_offset = 0;
+    tft_settings.r3_x_offset = 0;
+    tft_settings.r3_y_offset = 0;
 #endif
 
 #if defined(TFT_MOSI)
@@ -5431,37 +5385,37 @@ void TFT_eSPI::getSetup(setup_t &tft_settings) {
 #if defined(TFT_SCLK)
     tft_settings.pin_tft_clk = TFT_SCLK;
 #else
-    tft_settings.pin_tft_clk  = -1;
+    tft_settings.pin_tft_clk = -1;
 #endif
 
 #if defined(TFT_CS)
     tft_settings.pin_tft_cs = TFT_CS;
 #else
-    tft_settings.pin_tft_cs   = -1;
+    tft_settings.pin_tft_cs = -1;
 #endif
 
 #if defined(TFT_DC)
     tft_settings.pin_tft_dc = TFT_DC;
 #else
-    tft_settings.pin_tft_dc   = -1;
+    tft_settings.pin_tft_dc = -1;
 #endif
 
 #if defined(TFT_RD)
     tft_settings.pin_tft_rd = TFT_RD;
 #else
-    tft_settings.pin_tft_rd   = -1;
+    tft_settings.pin_tft_rd = -1;
 #endif
 
 #if defined(TFT_WR)
     tft_settings.pin_tft_wr = TFT_WR;
 #else
-    tft_settings.pin_tft_wr   = -1;
+    tft_settings.pin_tft_wr = -1;
 #endif
 
 #if defined(TFT_RST)
     tft_settings.pin_tft_rst = TFT_RST;
 #else
-    tft_settings.pin_tft_rst  = -1;
+    tft_settings.pin_tft_rst = -1;
 #endif
 
 #if defined(ESP32_PARALLEL)
@@ -5474,14 +5428,14 @@ void TFT_eSPI::getSetup(setup_t &tft_settings) {
     tft_settings.pin_tft_d6 = TFT_D6;
     tft_settings.pin_tft_d7 = TFT_D7;
 #else
-    tft_settings.pin_tft_d0   = -1;
-    tft_settings.pin_tft_d1   = -1;
-    tft_settings.pin_tft_d2   = -1;
-    tft_settings.pin_tft_d3   = -1;
-    tft_settings.pin_tft_d4   = -1;
-    tft_settings.pin_tft_d5   = -1;
-    tft_settings.pin_tft_d6   = -1;
-    tft_settings.pin_tft_d7   = -1;
+    tft_settings.pin_tft_d0 = -1;
+    tft_settings.pin_tft_d1 = -1;
+    tft_settings.pin_tft_d2 = -1;
+    tft_settings.pin_tft_d3 = -1;
+    tft_settings.pin_tft_d4 = -1;
+    tft_settings.pin_tft_d5 = -1;
+    tft_settings.pin_tft_d6 = -1;
+    tft_settings.pin_tft_d7 = -1;
 #endif
 
 #if defined(TOUCH_CS)
@@ -5499,7 +5453,7 @@ void TFT_eSPI::getSetup(setup_t &tft_settings) {
 #include "Extensions/Button.cpp"
 #endif
 
-//#include "Extensions/Sprite.cpp"
+// #include "Extensions/Sprite.cpp"
 
 #ifdef SMOOTH_FONT
 #include "Extensions/Smooth_font.cpp"

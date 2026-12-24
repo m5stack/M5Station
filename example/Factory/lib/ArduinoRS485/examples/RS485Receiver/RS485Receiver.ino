@@ -1,7 +1,8 @@
 /*
   RS-485 Receiver
 
-  This sketch receives data over RS-485 interface and outputs the data to the Serial interface
+  This sketch receives data over RS-485 interface and outputs the data to the
+  Serial interface
 
   Circuit:
    - MKR board
@@ -20,18 +21,17 @@
 #include <ArduinoRS485.h>
 
 void setup() {
-  Serial.begin(9600);
-  while (!Serial);
+    Serial.begin(9600);
+    while (!Serial);
 
-  RS485.begin(9600);
+    RS485.begin(9600);
 
-  // enable reception, can be disabled with: RS485.noReceive();
-  RS485.receive();
+    // enable reception, can be disabled with: RS485.noReceive();
+    RS485.receive();
 }
 
 void loop() {
-  if (RS485.available()) {
-    Serial.write(RS485.read());
-  }
+    if (RS485.available()) {
+        Serial.write(RS485.read());
+    }
 }
-

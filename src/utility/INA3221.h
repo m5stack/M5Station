@@ -40,12 +40,7 @@ typedef enum {
 } ina3221_addr_t;
 
 // Channels
-typedef enum {
-    INA3221_CH1 = 0,
-    INA3221_CH2,
-    INA3221_CH3,
-    INA3221_CH_NUM
-} ina3221_ch_t;
+typedef enum { INA3221_CH1 = 0, INA3221_CH2, INA3221_CH3, INA3221_CH_NUM } ina3221_ch_t;
 
 // Registers
 typedef enum {
@@ -151,14 +146,13 @@ class INA3221 {
     // Writes 16 bytes to a register.
     void _write(ina3221_reg_t reg, uint16_t *val);
 
-   public:
+public:
     // INA3221();
-    INA3221(ina3221_addr_t addr) : _i2c_addr(addr){};
+    INA3221(ina3221_addr_t addr) : _i2c_addr(addr) {};
     // INA3221(ina3221_addr_t addr);
 
     // Initializes INA3221
-    void begin(TwoWire *theWire    = &Wire,
-               ina3221_addr_t addr = INA3221_ADDR40_GND);
+    void begin(TwoWire *theWire = &Wire, ina3221_addr_t addr = INA3221_ADDR40_GND);
 
     // void begin(TwoWire *theWire = &Wire, ina3221_addr_t addr);
 
@@ -169,7 +163,8 @@ class INA3221 {
     void setFilterRes(uint32_t res_ch1, uint32_t res_ch2, uint32_t res_ch3);
 
     // Sets I2C address of INA3221
-    void setAddr(ina3221_addr_t addr) {
+    void setAddr(ina3221_addr_t addr)
+    {
         _i2c_addr = addr;
     }
 

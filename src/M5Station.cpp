@@ -4,11 +4,12 @@
 
 #include "M5Station.h"
 
-M5Station::M5Station() : isInited(0) {
+M5Station::M5Station() : isInited(0)
+{
 }
 
-void M5Station::begin(bool LCDEnable, bool SerialEnable, bool I2CEnable,
-                      mbus_mode_t mode) {
+void M5Station::begin(bool LCDEnable, bool SerialEnable, bool I2CEnable, mbus_mode_t mode)
+{
     // Correct init once
     if (isInited) {
         return;
@@ -53,31 +54,35 @@ void M5Station::begin(bool LCDEnable, bool SerialEnable, bool I2CEnable,
     }
 }
 
-void M5Station::update() {
+void M5Station::update()
+{
     BtnA.read();
     BtnB.read();
     BtnC.read();
 }
 
-void M5Station::shutdown() {
+void M5Station::shutdown()
+{
     Axp.PowerOff();
 }
-int M5Station::shutdown(int seconds) {
+int M5Station::shutdown(int seconds)
+{
     Rtc.clearIRQ();
     Rtc.SetAlarmIRQ(seconds);
     delay(10);
     Axp.PowerOff();
     return 0;
 }
-int M5Station::shutdown(const RTC_TimeTypeDef &RTC_TimeStruct) {
+int M5Station::shutdown(const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     Rtc.clearIRQ();
     Rtc.SetAlarmIRQ(RTC_TimeStruct);
     delay(10);
     Axp.PowerOff();
     return 0;
 }
-int M5Station::shutdown(const RTC_DateTypeDef &RTC_DateStruct,
-                        const RTC_TimeTypeDef &RTC_TimeStruct) {
+int M5Station::shutdown(const RTC_DateTypeDef &RTC_DateStruct, const RTC_TimeTypeDef &RTC_TimeStruct)
+{
     Rtc.clearIRQ();
     Rtc.SetAlarmIRQ(RTC_DateStruct, RTC_TimeStruct);
     delay(10);

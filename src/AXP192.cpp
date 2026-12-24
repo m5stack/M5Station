@@ -1,14 +1,17 @@
 #include "AXP192.h"
 
-AXP192::AXP192() {
+AXP192::AXP192()
+{
 }
 
 // Will be deprecated
-void AXP192::begin(mbus_mode_t mode) {
+void AXP192::begin(mbus_mode_t mode)
+{
     begin();
 }
 
-void AXP192::begin() {
+void AXP192::begin()
+{
     Wire1.begin(21, 22);
     Wire1.setClock(400000);
 
@@ -93,14 +96,16 @@ void AXP192::begin() {
     }
 }
 
-void AXP192::Write1Byte(uint8_t Addr, uint8_t Data) {
+void AXP192::Write1Byte(uint8_t Addr, uint8_t Data)
+{
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(Addr);
     Wire1.write(Data);
     Wire1.endTransmission();
 }
 
-uint8_t AXP192::Read8bit(uint8_t Addr) {
+uint8_t AXP192::Read8bit(uint8_t Addr)
+{
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(Addr);
     Wire1.endTransmission();
@@ -108,7 +113,8 @@ uint8_t AXP192::Read8bit(uint8_t Addr) {
     return Wire1.read();
 }
 
-uint16_t AXP192::Read12Bit(uint8_t Addr) {
+uint16_t AXP192::Read12Bit(uint8_t Addr)
+{
     uint16_t Data = 0;
     uint8_t buf[2];
     ReadBuff(Addr, 2, buf);
@@ -116,7 +122,8 @@ uint16_t AXP192::Read12Bit(uint8_t Addr) {
     return Data;
 }
 
-uint16_t AXP192::Read13Bit(uint8_t Addr) {
+uint16_t AXP192::Read13Bit(uint8_t Addr)
+{
     uint16_t Data = 0;
     uint8_t buf[2];
     ReadBuff(Addr, 2, buf);
@@ -124,7 +131,8 @@ uint16_t AXP192::Read13Bit(uint8_t Addr) {
     return Data;
 }
 
-uint16_t AXP192::Read16bit(uint8_t Addr) {
+uint16_t AXP192::Read16bit(uint8_t Addr)
+{
     uint16_t ReData = 0;
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(Addr);
@@ -137,7 +145,8 @@ uint16_t AXP192::Read16bit(uint8_t Addr) {
     return ReData;
 }
 
-uint32_t AXP192::Read24bit(uint8_t Addr) {
+uint32_t AXP192::Read24bit(uint8_t Addr)
+{
     uint32_t ReData = 0;
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(Addr);
@@ -150,7 +159,8 @@ uint32_t AXP192::Read24bit(uint8_t Addr) {
     return ReData;
 }
 
-uint32_t AXP192::Read32bit(uint8_t Addr) {
+uint32_t AXP192::Read32bit(uint8_t Addr)
+{
     uint32_t ReData = 0;
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(Addr);
@@ -163,7 +173,8 @@ uint32_t AXP192::Read32bit(uint8_t Addr) {
     return ReData;
 }
 
-void AXP192::ReadBuff(uint8_t Addr, uint8_t Size, uint8_t *Buff) {
+void AXP192::ReadBuff(uint8_t Addr, uint8_t Size, uint8_t *Buff)
+{
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(Addr);
     Wire1.endTransmission();
@@ -173,7 +184,8 @@ void AXP192::ReadBuff(uint8_t Addr, uint8_t Size, uint8_t *Buff) {
     }
 }
 
-void AXP192::ScreenBreath(int brightness) {
+void AXP192::ScreenBreath(int brightness)
+{
     int vol = map(brightness, 0, 100, 2400, 3300);
     // Serial.printf("brightness:%d\n", brightness);
 
@@ -198,7 +210,8 @@ void AXP192::ScreenBreath(int brightness) {
     // Write1Byte(0x27, ((buf & 0x0f) | (brightness << 4)));
 }
 
-bool AXP192::GetBatState() {
+bool AXP192::GetBatState()
+{
     return (Read8bit(0x01) & 0x20) ? true : false;
 }
 //---------coulombcounter_from_here---------
@@ -210,31 +223,38 @@ bool AXP192::GetBatState() {
 // get discharge data: uint32_t GetCoulombdischargeData(void);
 // get coulomb val affter calculation: float GetCoulombData(void);
 //------------------------------------------
-void AXP192::EnableCoulombcounter(void) {
+void AXP192::EnableCoulombcounter(void)
+{
     Write1Byte(0xB8, 0x80);
 }
 
-void AXP192::DisableCoulombcounter(void) {
+void AXP192::DisableCoulombcounter(void)
+{
     Write1Byte(0xB8, 0x00);
 }
 
-void AXP192::StopCoulombcounter(void) {
+void AXP192::StopCoulombcounter(void)
+{
     Write1Byte(0xB8, 0xC0);
 }
 
-void AXP192::ClearCoulombcounter(void) {
+void AXP192::ClearCoulombcounter(void)
+{
     Write1Byte(0xB8, 0xA0);
 }
 
-uint32_t AXP192::GetCoulombchargeData(void) {
+uint32_t AXP192::GetCoulombchargeData(void)
+{
     return Read32bit(0xB0);  // Read from B0 to B4
 }
 
-uint32_t AXP192::GetCoulombdischargeData(void) {
+uint32_t AXP192::GetCoulombdischargeData(void)
+{
     return Read32bit(0xB4);  // Read from B4 to B7
 }
 
-float AXP192::GetCoulombData(void) {
+float AXP192::GetCoulombData(void)
+{
     uint32_t coin  = 0;
     uint32_t coout = 0;
 
@@ -249,23 +269,27 @@ float AXP192::GetCoulombData(void) {
 }
 
 // Cut all power, except for LDO1 (RTC)
-void AXP192::PowerOff(void) {
+void AXP192::PowerOff(void)
+{
     Write1Byte(0x32, Read8bit(0x32) | 0x80);
 }
 
-void AXP192::SetAdcState(bool state) {
+void AXP192::SetAdcState(bool state)
+{
     // Enable / Disable all ADCs
     Write1Byte(0x82, state ? 0xff : 0x00);
 }
 
-void AXP192::PrepareToSleep(void) {
+void AXP192::PrepareToSleep(void)
+{
     // Disable ADCs
     SetAdcState(false);
     // Turn LCD backlight off
     SetLDO3(false);
 }
 
-void AXP192::RestoreFromLightSleep(void) {
+void AXP192::RestoreFromLightSleep(void)
+{
     // Turn LCD backlight on
     SetLDO3(true);
     // Enable ADCs
@@ -273,7 +297,8 @@ void AXP192::RestoreFromLightSleep(void) {
 }
 
 // -- sleep
-void AXP192::DeepSleep(uint64_t time_in_us) {
+void AXP192::DeepSleep(uint64_t time_in_us)
+{
     PrepareToSleep();
 
     if (time_in_us > 0) {
@@ -286,7 +311,8 @@ void AXP192::DeepSleep(uint64_t time_in_us) {
     // Never reached - after deep sleep ESP32 restarts
 }
 
-void AXP192::LightSleep(uint64_t time_in_us) {
+void AXP192::LightSleep(uint64_t time_in_us)
+{
     PrepareToSleep();
 
     if (time_in_us > 0) {
@@ -300,14 +326,15 @@ void AXP192::LightSleep(uint64_t time_in_us) {
 }
 
 // Get current battery level
-float AXP192::GetBatteryLevel(void) {
-    const float batVoltage = GetBatVoltage();
-    const float batPercentage =
-        (batVoltage < 3.248088) ? (0) : (batVoltage - 3.120712) * 100;
+float AXP192::GetBatteryLevel(void)
+{
+    const float batVoltage    = GetBatVoltage();
+    const float batPercentage = (batVoltage < 3.248088) ? (0) : (batVoltage - 3.120712) * 100;
     return (batPercentage <= 100) ? batPercentage : 100;
 }
 
-uint8_t AXP192::GetWarningLeve(void) {
+uint8_t AXP192::GetWarningLeve(void)
+{
     Wire1.beginTransmission(AXP_ADDR);
     Wire1.write(0x47);
     Wire1.endTransmission();
@@ -316,87 +343,102 @@ uint8_t AXP192::GetWarningLeve(void) {
     return (buf & 0x01);
 }
 
-uint8_t AXP192::GetWarningLevel(void) {
+uint8_t AXP192::GetWarningLevel(void)
+{
     return Read8bit(0x47) & 0x01;
 }
 
-float AXP192::GetBatVoltage() {
+float AXP192::GetBatVoltage()
+{
     float ADCLSB    = 1.1 / 1000.0;
     uint16_t ReData = Read12Bit(0x78);
     return ReData * ADCLSB;
 }
 
-float AXP192::GetBatCurrent() {
+float AXP192::GetBatCurrent()
+{
     float ADCLSB        = 0.5;
     uint16_t CurrentIn  = Read13Bit(0x7A);
     uint16_t CurrentOut = Read13Bit(0x7C);
     return (CurrentIn - CurrentOut) * ADCLSB;
 }
 
-float AXP192::GetVinVoltage() {
+float AXP192::GetVinVoltage()
+{
     float ADCLSB    = 1.7 / 1000.0;
     uint16_t ReData = Read12Bit(0x56);
     return ReData * ADCLSB;
 }
 
-float AXP192::GetVinCurrent() {
+float AXP192::GetVinCurrent()
+{
     float ADCLSB    = 0.625;
     uint16_t ReData = Read12Bit(0x58);
     return ReData * ADCLSB;
 }
 
-float AXP192::GetVBusVoltage() {
+float AXP192::GetVBusVoltage()
+{
     float ADCLSB    = 1.7 / 1000.0;
     uint16_t ReData = Read12Bit(0x5A);
     return ReData * ADCLSB;
 }
 
-float AXP192::GetVBusCurrent() {
+float AXP192::GetVBusCurrent()
+{
     float ADCLSB    = 0.375;
     uint16_t ReData = Read12Bit(0x5C);
     return ReData * ADCLSB;
 }
 
-float AXP192::GetTempInAXP192() {
+float AXP192::GetTempInAXP192()
+{
     float ADCLSB             = 0.1;
     const float OFFSET_DEG_C = -144.7;
     uint16_t ReData          = Read12Bit(0x5E);
     return OFFSET_DEG_C + ReData * ADCLSB;
 }
 
-float AXP192::GetBatPower() {
+float AXP192::GetBatPower()
+{
     float VoltageLSB = 1.1;
     float CurrentLCS = 0.5;
     uint32_t ReData  = Read24bit(0x70);
     return VoltageLSB * CurrentLCS * ReData / 1000.0;
 }
 
-float AXP192::GetBatChargeCurrent() {
+float AXP192::GetBatChargeCurrent()
+{
     float ADCLSB    = 0.5;
     uint16_t ReData = Read12Bit(0x7A);
     return ReData * ADCLSB;
 }
-float AXP192::GetAPSVoltage() {
+float AXP192::GetAPSVoltage()
+{
     float ADCLSB    = 1.4 / 1000.0;
     uint16_t ReData = Read12Bit(0x7E);
     return ReData * ADCLSB;
 }
 
-float AXP192::GetBatCoulombInput() {
+float AXP192::GetBatCoulombInput()
+{
     uint32_t ReData = Read32bit(0xB0);
     return ReData * 65536 * 0.5 / 3600 / 25.0;
 }
 
-float AXP192::GetBatCoulombOut() {
+float AXP192::GetBatCoulombOut()
+{
     uint32_t ReData = Read32bit(0xB4);
     return ReData * 65536 * 0.5 / 3600 / 25.0;
 }
 
-void AXP192::SetCoulombClear() {
+void AXP192::SetCoulombClear()
+{
     Write1Byte(0xB8, 0x20);
 }
 
-void AXP192::SetLDO3(bool State) {
+void AXP192::SetLDO3(bool State)
+{
     uint8_t buf = Read8bit(0x12);
     if (State == true)
         buf = (1 << 3) | buf;
@@ -405,34 +447,40 @@ void AXP192::SetLDO3(bool State) {
     Write1Byte(0x12, buf);
 }
 
-uint8_t AXP192::AXPInState() {
+uint8_t AXP192::AXPInState()
+{
     return Read8bit(0x00);
 }
-bool AXP192::isACIN() {
+bool AXP192::isACIN()
+{
     return (Read8bit(0x00) & 0x80) ? true : false;
 }
-bool AXP192::isCharging() {
+bool AXP192::isCharging()
+{
     return (Read8bit(0x00) & 0x04) ? true : false;
 }
-bool AXP192::isVBUS() {
+bool AXP192::isVBUS()
+{
     return (Read8bit(0x00) & 0x20) ? true : false;
 }
 
-void AXP192::SetLDOVoltage(uint8_t number, uint16_t voltage) {
+void AXP192::SetLDOVoltage(uint8_t number, uint16_t voltage)
+{
     voltage = (voltage > 3300) ? 15 : (voltage / 100) - 18;
     switch (number) {
         // uint8_t reg, data;
-        case 2:  //清零高四位,保留第四位,左移四位写入数据
+        case 2:  // 清零高四位,保留第四位,左移四位写入数据
             Write1Byte(0x28, (Read8bit(0x28) & 0X0F) | (voltage << 4));
             break;
-        case 3:  //清零第四位,保留高四位,写入数据
+        case 3:  // 清零第四位,保留高四位,写入数据
             Write1Byte(0x28, (Read8bit(0x28) & 0XF0) | voltage);
             break;
     }
 }
 
 /// @param number 0=DCDC1 / 1=DCDC2 / 2=DCDC3
-void AXP192::SetDCVoltage(uint8_t number, uint16_t voltage) {
+void AXP192::SetDCVoltage(uint8_t number, uint16_t voltage)
+{
     uint8_t addr;
     if (number > 2) return;
     voltage = (voltage < 700) ? 0 : (voltage - 700) / 25;
@@ -454,19 +502,22 @@ void AXP192::SetDCVoltage(uint8_t number, uint16_t voltage) {
     Write1Byte(addr, (Read8bit(addr) & 0X80) | (voltage & 0X7F));
 }
 
-void AXP192::SetESPVoltage(uint16_t voltage) {
+void AXP192::SetESPVoltage(uint16_t voltage)
+{
     if (voltage >= 3000 && voltage <= 3400) {
         SetDCVoltage(0, voltage);  // DCDC1
     }
 }
 
-void AXP192::SetLcdVoltage(uint16_t voltage) {
+void AXP192::SetLcdVoltage(uint16_t voltage)
+{
     if (voltage >= 2500 && voltage <= 3300) {
         SetLDOVoltage(3, voltage);  // LDO3
     }
 }
 
-void AXP192::SetLDOEnable(uint8_t number, bool state) {
+void AXP192::SetLDOEnable(uint8_t number, bool state)
+{
     uint8_t mark = 0x01;
     if ((number < 2) || (number > 3)) return;
 
@@ -496,7 +547,8 @@ void AXP192::SetLDOEnable(uint8_t number, bool state) {
 // Select source for BUS_5V
 // 0 : use internal boost
 // 1 : powered externally
-void AXP192::SetBusPowerMode(uint8_t state) {
+void AXP192::SetBusPowerMode(uint8_t state)
+{
     uint8_t data;
     if (state == 0) {
         // Set EXTEN to enable 5v boost
@@ -525,7 +577,8 @@ void AXP192::SetBusPowerMode(uint8_t state) {
 
 // set led state(GPIO high active,set 1 to enable amplifier)
 
-void AXP192::SetCHGCurrent(uint8_t state) {
+void AXP192::SetCHGCurrent(uint8_t state)
+{
     uint8_t data = Read8bit(0x33);
     data &= 0xf0;
     data = data | (state & 0x0f);
@@ -538,7 +591,8 @@ void AXP192::SetCHGCurrent(uint8_t state) {
 // GPIO2: Groove port B2
 // GPIO3: Groove port C1
 // GPIO4: Groove port C2
-void AXP192::SetGPIOOutput(uint8_t bitfield) {
+void AXP192::SetGPIOOutput(uint8_t bitfield)
+{
     // GPIO2 / GPIO1 / GPIO0
     uint8_t data1 = Read8bit(0x94);
     data1 &= 0b11111000;
@@ -551,7 +605,8 @@ void AXP192::SetGPIOOutput(uint8_t bitfield) {
     Write1Byte(0x96, data2);
 }
 
-uint8_t AXP192::GetGPIOOutput() {
+uint8_t AXP192::GetGPIOOutput()
+{
     // GPIO2 / GPIO1 / GPIO0
     uint8_t data1 = Read8bit(0x94);
     data1 &= 0b00000111;
@@ -562,7 +617,8 @@ uint8_t AXP192::GetGPIOOutput() {
     return (data2 << 3) | data1;
 }
 
-void AXP192::SetGroovePower(uint8_t mask, GroovePower power) {
+void AXP192::SetGroovePower(uint8_t mask, GroovePower power)
+{
     if (mask >= kGroovePort_MAX) return;
     if (power >= kGroovePower_MAX) return;
 

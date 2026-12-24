@@ -19,12 +19,12 @@
 const char* ssid     = "M5-2.4G";
 const char* password = "Office@888888";
 
-const char* ntpServer =
-    "time1.aliyun.com";  // Set the connect NTP server.  设置连接的NTP服务器
+const char* ntpServer        = "time1.aliyun.com";  // Set the connect NTP server.  设置连接的NTP服务器
 const long gmtOffset_sec     = 0;
 const int daylightOffset_sec = 3600;
 
-void printLocalTime() {       // Output current time.  输出当前时间
+void printLocalTime()
+{                             // Output current time.  输出当前时间
     M5.Lcd.setCursor(0, 70);  // Set cursor to (0,25).  设置光标处于(0,25)
     struct tm timeinfo;
     if (!getLocalTime(&timeinfo)) {  // Return 1 when the time is successfully
@@ -37,15 +37,15 @@ void printLocalTime() {       // Output current time.  输出当前时间
                                                 // 屏幕打印日期和时间
 }
 
-void setup() {
+void setup()
+{
     M5.begin();
     M5.Lcd.setTextSize(2);
     M5.Lcd.printf("\nConnecting to %s", ssid);
-    WiFi.begin(ssid, password);  // Connect wifi and return connection status.
-                                 // 连接wifi并返回连接状态
-    while (WiFi.status() !=
-           WL_CONNECTED) {  // If the wifi connection fails.  若wifi未连接成功
-        delay(500);         // delay 0.5s.  延迟0.5s
+    WiFi.begin(ssid, password);              // Connect wifi and return connection status.
+                                             // 连接wifi并返回连接状态
+    while (WiFi.status() != WL_CONNECTED) {  // If the wifi connection fails.  若wifi未连接成功
+        delay(500);                          // delay 0.5s.  延迟0.5s
         M5.Lcd.print(".");
     }
     M5.Lcd.println("\nCONNECTED!");
@@ -53,11 +53,12 @@ void setup() {
                ntpServer);  // init and get the time.  初始化并设置NTP
     printLocalTime();
     WiFi.disconnect(true);  // Disconnect wifi.  断开wifi连接
-    WiFi.mode(WIFI_OFF);  // Set the wifi mode to off.  设置wifi模式为关闭
+    WiFi.mode(WIFI_OFF);    // Set the wifi mode to off.  设置wifi模式为关闭
     delay(20);
 }
 
-void loop() {
+void loop()
+{
     printLocalTime();
     delay(1000);
 }
